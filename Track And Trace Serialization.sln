@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.14.36127.28 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Trac And Trace Serialization", "Track And Trace Serialization\Trac And Trace Serialization.csproj", "{BF9B6112-C755-4D06-B0E1-65A835999E8C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Track And Trace Serialization", "Track And Trace Serialization\Track And Trace Serialization.csproj", "{BF9B6112-C755-4D06-B0E1-65A835999E8C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -20,6 +20,6 @@ Global
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		SolutionGuid = {F41ED70F-6409-4456-BD14-DD7593660109}
+		SolutionGuid = {E84316EA-7117-4682-8067-91F8388A25AE}
 	EndGlobalSection
 EndGlobal
