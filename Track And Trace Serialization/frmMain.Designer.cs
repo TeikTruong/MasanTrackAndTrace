@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmMain));
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
@@ -36,8 +37,8 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmMain));
             this.pnHeader = new Guna.UI2.WinForms.Guna2ShadowPanel();
+            this.guna2Button1 = new Guna.UI2.WinForms.Guna2Button();
             this.lblTitle = new System.Windows.Forms.Label();
             this.lblprocesstime = new System.Windows.Forms.Label();
             this.lblStsPLC = new System.Windows.Forms.Label();
@@ -63,7 +64,6 @@
             this.pnNav = new Guna.UI2.WinForms.Guna2Panel();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.pnMain = new Guna.UI2.WinForms.Guna2Panel();
-            this.guna2Button1 = new Guna.UI2.WinForms.Guna2Button();
             this.tabControl1 = new TrackAndTrace.HiddenTabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
             this.label14 = new System.Windows.Forms.Label();
@@ -236,6 +236,27 @@
             this.pnHeader.ShadowShift = 0;
             this.pnHeader.Size = new System.Drawing.Size(1272, 56);
             this.pnHeader.TabIndex = 0;
+            // 
+            // guna2Button1
+            // 
+            this.guna2Button1.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(106)))), ((int)(((byte)(176)))), ((int)(((byte)(35)))));
+            this.guna2Button1.BorderRadius = 5;
+            this.guna2Button1.BorderThickness = 2;
+            this.guna2Button1.CheckedState.Parent = this.guna2Button1;
+            this.guna2Button1.CustomImages.Parent = this.guna2Button1;
+            this.guna2Button1.FillColor = System.Drawing.Color.White;
+            this.guna2Button1.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.guna2Button1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(68)))), ((int)(((byte)(148)))));
+            this.guna2Button1.HoverState.Parent = this.guna2Button1;
+            this.guna2Button1.Location = new System.Drawing.Point(1154, 8);
+            this.guna2Button1.Margin = new System.Windows.Forms.Padding(2, 0, 0, 0);
+            this.guna2Button1.Name = "guna2Button1";
+            this.guna2Button1.ShadowDecoration.Parent = this.guna2Button1;
+            this.guna2Button1.Size = new System.Drawing.Size(98, 48);
+            this.guna2Button1.TabIndex = 8;
+            this.guna2Button1.Tag = "3";
+            this.guna2Button1.Text = "Báo Cáo";
+            this.guna2Button1.Click += new System.EventHandler(this.guna2Button1_Click);
             // 
             // lblTitle
             // 
@@ -621,7 +642,7 @@
             this.pnNav.Location = new System.Drawing.Point(2, 682);
             this.pnNav.Margin = new System.Windows.Forms.Padding(2);
             this.pnNav.Name = "pnNav";
-            this.pnNav.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnNav.Padding = new System.Windows.Forms.Padding(4);
             this.pnNav.ShadowDecoration.Parent = this.pnNav;
             this.pnNav.Size = new System.Drawing.Size(1272, 76);
             this.pnNav.TabIndex = 78;
@@ -668,31 +689,10 @@
             this.pnMain.Location = new System.Drawing.Point(2, 60);
             this.pnMain.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.pnMain.Name = "pnMain";
-            this.pnMain.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnMain.Padding = new System.Windows.Forms.Padding(4);
             this.pnMain.ShadowDecoration.Parent = this.pnMain;
             this.pnMain.Size = new System.Drawing.Size(1272, 620);
             this.pnMain.TabIndex = 79;
-            // 
-            // guna2Button1
-            // 
-            this.guna2Button1.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(106)))), ((int)(((byte)(176)))), ((int)(((byte)(35)))));
-            this.guna2Button1.BorderRadius = 5;
-            this.guna2Button1.BorderThickness = 2;
-            this.guna2Button1.CheckedState.Parent = this.guna2Button1;
-            this.guna2Button1.CustomImages.Parent = this.guna2Button1;
-            this.guna2Button1.FillColor = System.Drawing.Color.White;
-            this.guna2Button1.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.guna2Button1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(68)))), ((int)(((byte)(148)))));
-            this.guna2Button1.HoverState.Parent = this.guna2Button1;
-            this.guna2Button1.Location = new System.Drawing.Point(6, 0);
-            this.guna2Button1.Margin = new System.Windows.Forms.Padding(2, 0, 0, 0);
-            this.guna2Button1.Name = "guna2Button1";
-            this.guna2Button1.ShadowDecoration.Parent = this.guna2Button1;
-            this.guna2Button1.Size = new System.Drawing.Size(98, 48);
-            this.guna2Button1.TabIndex = 8;
-            this.guna2Button1.Tag = "3";
-            this.guna2Button1.Text = "Báo Cáo";
-            this.guna2Button1.Click += new System.EventHandler(this.guna2Button1_Click);
             // 
             // tabControl1
             // 
@@ -748,7 +748,7 @@
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(1256, 222);
             this.label4.TabIndex = 1;
-            this.label4.Text = "OCR MASTER";
+            this.label4.Text = "TRACK AND TRACE\r\nSERIALIZATION";
             this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // pictureBox2

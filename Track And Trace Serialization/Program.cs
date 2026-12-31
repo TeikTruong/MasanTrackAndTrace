@@ -13,14 +13,6 @@ namespace TrackAndTrace
         /// </summary>
         [STAThread]
 
-        //// Các API cần thiết để bật DPI Aware bằng code (phòng trường hợp manifest không hoạt động)
-        //[DllImport("user32.dll")]
-        //private static extern bool SetProcessDpiAwarenessContext(int dpiFlag);
-
-        //[DllImport("user32.dll")]
-        //private static extern bool SetProcessDPIAware();
-
-        //private const int DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2 = -4;
         static void Main()
         {
             VelopackApp.Build().Run();
@@ -29,20 +21,10 @@ namespace TrackAndTrace
             {
                 if (!createdNew)
                 {
-                    // Đã có instance đang chạy
-                    //MessageBox.Show("Ứng dụng đã được mở!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                  
                     return; // thoát luôn
                 }
-                //// Bật Per-Monitor V2 DPI Awareness bằng code (an toàn nhất)
-                //try
-                //{
-                //    SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
-                //}
-                //catch
-                //{
-                //    // Win cũ hơn thì fallback
-                //    SetProcessDPIAware();
-                //}
+         
                 
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
