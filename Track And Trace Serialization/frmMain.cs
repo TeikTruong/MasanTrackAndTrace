@@ -905,6 +905,12 @@ namespace TrackAndTrace
 
         int jobid = 0, delaycamera =0, delayreject = 0;
 
+        private void guna2Button1_Click(object sender, EventArgs e)
+        {
+            frmAbout frm = new frmAbout();
+            frm.ShowDialog(this);
+        }
+
         private async void ccbProdName_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (ccbProdName.SelectedIndex == -1) return;

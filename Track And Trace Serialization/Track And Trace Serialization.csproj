@@ -97,11 +97,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="CleanHelpers.cs" />
-    <Compile Include="fmrAbout.cs">
+    <Compile Include="frmAbout.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="fmrAbout.Designer.cs">
-      <DependentUpon>fmrAbout.cs</DependentUpon>
+    <Compile Include="frmAbout.Designer.cs">
+      <DependentUpon>frmAbout.cs</DependentUpon>
     </Compile>
     <Compile Include="Function.cs" />
     <Compile Include="DataWatcher.cs" />
@@ -151,8 +151,8 @@
     <Compile Include="VirtualKeyboardForm.Designer.cs">
       <DependentUpon>VirtualKeyboardForm.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="fmrAbout.resx">
-      <DependentUpon>fmrAbout.cs</DependentUpon>
+    <EmbeddedResource Include="frmAbout.resx">
+      <DependentUpon>frmAbout.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmLogin.resx">
       <DependentUpon>frmLogin.cs</DependentUpon>
