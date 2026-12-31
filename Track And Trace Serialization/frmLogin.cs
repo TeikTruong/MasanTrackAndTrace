@@ -53,29 +53,29 @@ namespace TrackAndTrace
                     {
                         if (reader.Read())
                         {
-                            userinfor.Username = reader.GetString(reader.GetOrdinal("username"));
-                            userinfor.UserID = reader.GetInt32(reader.GetOrdinal("userid"));
-                            userinfor.Fullname = reader.GetString(reader.GetOrdinal("fullname"));
-                            userinfor.Role = reader.GetString(reader.GetOrdinal("role"));
-                            frmmain.lblUser.Text = userinfor.Role + " - " + userinfor.Fullname;
-                            if (IsUnlock)
-                            {
-                                if (userinfor.UserID >= 3) // Chỉ có admin và manager mới được mở khóa
-                                {
-                                    this.DialogResult = DialogResult.OK;
-                                    this.Close();
-                                }
-                                else
-                                {
-                                    lblMessage.Text = "You do not have permission to unlock.";
-                                    return;
-                                }
+                            //userinfor.Username = reader.GetString(reader.GetOrdinal("username"));
+                            //userinfor.UserID = reader.GetInt32(reader.GetOrdinal("userid"));
+                            //userinfor.Fullname = reader.GetString(reader.GetOrdinal("fullname"));
+                            //userinfor.Role = reader.GetString(reader.GetOrdinal("role"));
+                            //frmmain.lblUser.Text = userinfor.Role + " - " + userinfor.Fullname;
+                            //if (IsUnlock)
+                            //{
+                            //    if (userinfor.UserID >= 3) // Chỉ có admin và manager mới được mở khóa
+                            //    {
+                            //        this.DialogResult = DialogResult.OK;
+                            //        this.Close();
+                            //    }
+                            //    else
+                            //    {
+                            //        lblMessage.Text = "You do not have permission to unlock.";
+                            //        return;
+                            //    }
                                 
-                            } else
-                            {
+                            //} else
+                            //{
                                 
-                                this.Close();
-                            }    
+                            //    this.Close();
+                            //}    
                             
                         }
                         else

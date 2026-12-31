@@ -30,13 +30,13 @@
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmMain));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
             this.pnHeader = new Guna.UI2.WinForms.Guna2ShadowPanel();
             this.guna2Button1 = new Guna.UI2.WinForms.Guna2Button();
             this.lblTitle = new System.Windows.Forms.Label();
@@ -118,17 +118,14 @@
             this.label24 = new System.Windows.Forms.Label();
             this.txtJobID = new Guna.UI2.WinForms.Guna2TextBox();
             this.label8 = new System.Windows.Forms.Label();
-            this.guna2Panel1 = new Guna.UI2.WinForms.Guna2Panel();
+            this.pnResultImage = new Guna.UI2.WinForms.Guna2Panel();
             this.guna2Panel14 = new Guna.UI2.WinForms.Guna2Panel();
             this.tableLayoutPanel7 = new System.Windows.Forms.TableLayoutPanel();
             this.picStsResult = new Guna.UI2.WinForms.Guna2CirclePictureBox();
             this.label1 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
-            this.label9 = new System.Windows.Forms.Label();
             this.pnStsResult = new Guna.UI2.WinForms.Guna2Panel();
             this.lblResultData = new System.Windows.Forms.Label();
-            this.guna2Panel16 = new Guna.UI2.WinForms.Guna2Panel();
-            this.txtRefData = new System.Windows.Forms.Label();
             this.lblStsResult = new System.Windows.Forms.Label();
             this.tabPage6 = new System.Windows.Forms.TabPage();
             this.pnViewer = new Guna.UI2.WinForms.Guna2Panel();
@@ -172,6 +169,7 @@
             this.columnHeader1 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.columnHeader2 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.columnHeader3 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.pnPicImage = new Guna.UI2.WinForms.Guna2Panel();
             this.pnHeader.SuspendLayout();
             this.mainLayout.SuspendLayout();
             this.guna2Panel5.SuspendLayout();
@@ -201,12 +199,11 @@
             this.guna2Panel10.SuspendLayout();
             this.guna2Panel6.SuspendLayout();
             this.tableLayoutPanel3.SuspendLayout();
-            this.guna2Panel1.SuspendLayout();
+            this.pnResultImage.SuspendLayout();
             this.guna2Panel14.SuspendLayout();
             this.tableLayoutPanel7.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picStsResult)).BeginInit();
             this.pnStsResult.SuspendLayout();
-            this.guna2Panel16.SuspendLayout();
             this.tabPage6.SuspendLayout();
             this.tabPage3.SuspendLayout();
             this.guna2Panel3.SuspendLayout();
@@ -248,15 +245,15 @@
             this.guna2Button1.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.guna2Button1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(68)))), ((int)(((byte)(148)))));
             this.guna2Button1.HoverState.Parent = this.guna2Button1;
-            this.guna2Button1.Location = new System.Drawing.Point(1154, 8);
+            this.guna2Button1.Location = new System.Drawing.Point(1166, 0);
             this.guna2Button1.Margin = new System.Windows.Forms.Padding(2, 0, 0, 0);
             this.guna2Button1.Name = "guna2Button1";
             this.guna2Button1.ShadowDecoration.Parent = this.guna2Button1;
             this.guna2Button1.Size = new System.Drawing.Size(98, 48);
             this.guna2Button1.TabIndex = 8;
             this.guna2Button1.Tag = "3";
-            this.guna2Button1.Text = "Báo Cáo";
-            this.guna2Button1.Click += new System.EventHandler(this.guna2Button1_Click);
+            this.guna2Button1.Text = "About";
+            this.guna2Button1.Click += new System.EventHandler(this.btnAbout_Click);
             // 
             // lblTitle
             // 
@@ -800,17 +797,16 @@
             // tableLayoutPanel2
             // 
             this.tableLayoutPanel2.ColumnCount = 2;
-            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 420F));
+            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 40F));
+            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 60F));
             this.tableLayoutPanel2.Controls.Add(this.guna2Panel2, 1, 0);
-            this.tableLayoutPanel2.Controls.Add(this.guna2Panel1, 0, 0);
+            this.tableLayoutPanel2.Controls.Add(this.pnResultImage, 0, 0);
             this.tableLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel2.Location = new System.Drawing.Point(0, 0);
             this.tableLayoutPanel2.Margin = new System.Windows.Forms.Padding(2);
             this.tableLayoutPanel2.Name = "tableLayoutPanel2";
             this.tableLayoutPanel2.RowCount = 1;
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 589F));
             this.tableLayoutPanel2.Size = new System.Drawing.Size(1256, 589);
             this.tableLayoutPanel2.TabIndex = 3;
             // 
@@ -825,11 +821,11 @@
             this.guna2Panel2.Controls.Add(this.guna2Panel9);
             this.guna2Panel2.Controls.Add(this.guna2Panel6);
             this.guna2Panel2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.guna2Panel2.Location = new System.Drawing.Point(838, 0);
+            this.guna2Panel2.Location = new System.Drawing.Point(504, 0);
             this.guna2Panel2.Margin = new System.Windows.Forms.Padding(2, 0, 0, 0);
             this.guna2Panel2.Name = "guna2Panel2";
             this.guna2Panel2.ShadowDecoration.Parent = this.guna2Panel2;
-            this.guna2Panel2.Size = new System.Drawing.Size(418, 589);
+            this.guna2Panel2.Size = new System.Drawing.Size(752, 589);
             this.guna2Panel2.TabIndex = 2;
             // 
             // guna2Panel7
@@ -845,7 +841,7 @@
             this.guna2Panel7.Name = "guna2Panel7";
             this.guna2Panel7.Padding = new System.Windows.Forms.Padding(16, 10, 16, 10);
             this.guna2Panel7.ShadowDecoration.Parent = this.guna2Panel7;
-            this.guna2Panel7.Size = new System.Drawing.Size(418, 191);
+            this.guna2Panel7.Size = new System.Drawing.Size(752, 191);
             this.guna2Panel7.TabIndex = 3;
             // 
             // tableLayoutPanel4
@@ -867,7 +863,7 @@
             this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
             this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
             this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
-            this.tableLayoutPanel4.Size = new System.Drawing.Size(386, 143);
+            this.tableLayoutPanel4.Size = new System.Drawing.Size(720, 143);
             this.tableLayoutPanel4.TabIndex = 9;
             // 
             // guna2Panel17
@@ -883,7 +879,7 @@
             this.guna2Panel17.Name = "guna2Panel17";
             this.guna2Panel17.Padding = new System.Windows.Forms.Padding(2);
             this.guna2Panel17.ShadowDecoration.Parent = this.guna2Panel17;
-            this.guna2Panel17.Size = new System.Drawing.Size(282, 43);
+            this.guna2Panel17.Size = new System.Drawing.Size(616, 43);
             this.guna2Panel17.TabIndex = 39;
             // 
             // lblProductName
@@ -894,7 +890,7 @@
             this.lblProductName.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblProductName.Name = "lblProductName";
             this.lblProductName.Padding = new System.Windows.Forms.Padding(2, 0, 0, 0);
-            this.lblProductName.Size = new System.Drawing.Size(278, 39);
+            this.lblProductName.Size = new System.Drawing.Size(612, 39);
             this.lblProductName.TabIndex = 0;
             this.lblProductName.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
@@ -957,7 +953,7 @@
             this.label20.Location = new System.Drawing.Point(16, 10);
             this.label20.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label20.Name = "label20";
-            this.label20.Size = new System.Drawing.Size(386, 28);
+            this.label20.Size = new System.Drawing.Size(720, 28);
             this.label20.TabIndex = 8;
             this.label20.Text = "PRODUCT INFORMATION";
             // 
@@ -974,7 +970,7 @@
             this.guna2Panel8.Name = "guna2Panel8";
             this.guna2Panel8.Padding = new System.Windows.Forms.Padding(16, 10, 16, 10);
             this.guna2Panel8.ShadowDecoration.Parent = this.guna2Panel8;
-            this.guna2Panel8.Size = new System.Drawing.Size(418, 190);
+            this.guna2Panel8.Size = new System.Drawing.Size(752, 190);
             this.guna2Panel8.TabIndex = 4;
             // 
             // tableLayoutPanel5
@@ -1003,7 +999,7 @@
             this.tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 26F));
-            this.tableLayoutPanel5.Size = new System.Drawing.Size(386, 142);
+            this.tableLayoutPanel5.Size = new System.Drawing.Size(720, 142);
             this.tableLayoutPanel5.TabIndex = 9;
             // 
             // txtRejectDelay
@@ -1024,7 +1020,7 @@
             this.txtRejectDelay.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtRejectDelay.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(68)))), ((int)(((byte)(148)))));
             this.txtRejectDelay.HoverState.Parent = this.txtRejectDelay;
-            this.txtRejectDelay.Location = new System.Drawing.Point(138, 104);
+            this.txtRejectDelay.Location = new System.Drawing.Point(249, 104);
             this.txtRejectDelay.Margin = new System.Windows.Forms.Padding(10, 2, 10, 2);
             this.txtRejectDelay.Name = "txtRejectDelay";
             this.txtRejectDelay.PasswordChar = '\0';
@@ -1034,7 +1030,7 @@
             this.txtRejectDelay.ShadowDecoration.Depth = 3;
             this.txtRejectDelay.ShadowDecoration.Enabled = true;
             this.txtRejectDelay.ShadowDecoration.Parent = this.txtRejectDelay;
-            this.txtRejectDelay.Size = new System.Drawing.Size(108, 36);
+            this.txtRejectDelay.Size = new System.Drawing.Size(220, 36);
             this.txtRejectDelay.TabIndex = 24;
             this.txtRejectDelay.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txtRejectDelay.Enter += new System.EventHandler(this.txtDelayCamera_Enter);
@@ -1068,7 +1064,7 @@
             this.txtDelayCamera.ShadowDecoration.Depth = 3;
             this.txtDelayCamera.ShadowDecoration.Enabled = true;
             this.txtDelayCamera.ShadowDecoration.Parent = this.txtDelayCamera;
-            this.txtDelayCamera.Size = new System.Drawing.Size(108, 36);
+            this.txtDelayCamera.Size = new System.Drawing.Size(219, 36);
             this.txtDelayCamera.TabIndex = 23;
             this.txtDelayCamera.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txtDelayCamera.Enter += new System.EventHandler(this.txtDelayCamera_Enter);
@@ -1083,7 +1079,7 @@
             this.label13.Location = new System.Drawing.Point(0, 0);
             this.label13.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
             this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(128, 20);
+            this.label13.Size = new System.Drawing.Size(239, 20);
             this.label13.TabIndex = 10;
             this.label13.Text = "Camera ON/OFF";
             // 
@@ -1098,11 +1094,11 @@
             this.btnActiveReject.Font = new System.Drawing.Font("Segoe UI", 12.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnActiveReject.ForeColor = System.Drawing.Color.White;
             this.btnActiveReject.HoverState.Parent = this.btnActiveReject;
-            this.btnActiveReject.Location = new System.Drawing.Point(138, 26);
+            this.btnActiveReject.Location = new System.Drawing.Point(249, 26);
             this.btnActiveReject.Margin = new System.Windows.Forms.Padding(10, 0, 10, 6);
             this.btnActiveReject.Name = "btnActiveReject";
             this.btnActiveReject.ShadowDecoration.Parent = this.btnActiveReject;
-            this.btnActiveReject.Size = new System.Drawing.Size(108, 44);
+            this.btnActiveReject.Size = new System.Drawing.Size(220, 44);
             this.btnActiveReject.TabIndex = 14;
             this.btnActiveReject.Text = "OFF";
             this.btnActiveReject.Click += new System.EventHandler(this.btnActiveReject_Click);
@@ -1113,10 +1109,10 @@
             this.label15.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label15.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label15.ForeColor = System.Drawing.Color.Black;
-            this.label15.Location = new System.Drawing.Point(130, 0);
+            this.label15.Location = new System.Drawing.Point(241, 0);
             this.label15.Margin = new System.Windows.Forms.Padding(2, 0, 2, 6);
             this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(124, 20);
+            this.label15.Size = new System.Drawing.Size(236, 20);
             this.label15.TabIndex = 12;
             this.label15.Text = "Reject ON/OFF";
             // 
@@ -1128,7 +1124,7 @@
             this.label19.Location = new System.Drawing.Point(0, 76);
             this.label19.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
             this.label19.Name = "label19";
-            this.label19.Size = new System.Drawing.Size(128, 20);
+            this.label19.Size = new System.Drawing.Size(239, 20);
             this.label19.TabIndex = 20;
             this.label19.Text = "Camera Delay";
             this.label19.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1145,11 +1141,11 @@
             this.btnApply.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnApply.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(68)))), ((int)(((byte)(148)))));
             this.btnApply.HoverState.Parent = this.btnApply;
-            this.btnApply.Location = new System.Drawing.Point(266, 26);
+            this.btnApply.Location = new System.Drawing.Point(489, 26);
             this.btnApply.Margin = new System.Windows.Forms.Padding(10, 0, 10, 6);
             this.btnApply.Name = "btnApply";
             this.btnApply.ShadowDecoration.Parent = this.btnApply;
-            this.btnApply.Size = new System.Drawing.Size(110, 44);
+            this.btnApply.Size = new System.Drawing.Size(221, 44);
             this.btnApply.TabIndex = 22;
             this.btnApply.Text = "Apply";
             this.btnApply.Click += new System.EventHandler(this.btnApply_Click);
@@ -1169,7 +1165,7 @@
             this.btnActiveCamera.Margin = new System.Windows.Forms.Padding(10, 0, 10, 6);
             this.btnActiveCamera.Name = "btnActiveCamera";
             this.btnActiveCamera.ShadowDecoration.Parent = this.btnActiveCamera;
-            this.btnActiveCamera.Size = new System.Drawing.Size(108, 44);
+            this.btnActiveCamera.Size = new System.Drawing.Size(219, 44);
             this.btnActiveCamera.TabIndex = 13;
             this.btnActiveCamera.Text = "OFF";
             this.btnActiveCamera.Click += new System.EventHandler(this.btnActiveCamera_Click);
@@ -1179,10 +1175,10 @@
             this.label3.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label3.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label3.ForeColor = System.Drawing.Color.Black;
-            this.label3.Location = new System.Drawing.Point(256, 76);
+            this.label3.Location = new System.Drawing.Point(479, 76);
             this.label3.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(130, 20);
+            this.label3.Size = new System.Drawing.Size(241, 20);
             this.label3.TabIndex = 27;
             this.label3.Text = "Reject Timing";
             this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1205,7 +1201,7 @@
             this.txtTimingReject.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtTimingReject.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(68)))), ((int)(((byte)(148)))));
             this.txtTimingReject.HoverState.Parent = this.txtTimingReject;
-            this.txtTimingReject.Location = new System.Drawing.Point(266, 104);
+            this.txtTimingReject.Location = new System.Drawing.Point(489, 104);
             this.txtTimingReject.Margin = new System.Windows.Forms.Padding(10, 2, 10, 2);
             this.txtTimingReject.Name = "txtTimingReject";
             this.txtTimingReject.PasswordChar = '\0';
@@ -1215,7 +1211,7 @@
             this.txtTimingReject.ShadowDecoration.Depth = 3;
             this.txtTimingReject.ShadowDecoration.Enabled = true;
             this.txtTimingReject.ShadowDecoration.Parent = this.txtTimingReject;
-            this.txtTimingReject.Size = new System.Drawing.Size(110, 36);
+            this.txtTimingReject.Size = new System.Drawing.Size(221, 36);
             this.txtTimingReject.TabIndex = 28;
             this.txtTimingReject.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txtTimingReject.Enter += new System.EventHandler(this.txtDelayCamera_Enter);
@@ -1226,10 +1222,10 @@
             this.label6.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label6.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label6.ForeColor = System.Drawing.Color.Black;
-            this.label6.Location = new System.Drawing.Point(128, 76);
+            this.label6.Location = new System.Drawing.Point(239, 76);
             this.label6.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(128, 20);
+            this.label6.Size = new System.Drawing.Size(240, 20);
             this.label6.TabIndex = 26;
             this.label6.Text = "Reject Delay";
             this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1242,7 +1238,7 @@
             this.label22.Location = new System.Drawing.Point(16, 10);
             this.label22.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label22.Name = "label22";
-            this.label22.Size = new System.Drawing.Size(386, 28);
+            this.label22.Size = new System.Drawing.Size(720, 28);
             this.label22.TabIndex = 8;
             this.label22.Text = "CONTROL CAMERA";
             // 
@@ -1258,7 +1254,7 @@
             this.guna2Panel9.Name = "guna2Panel9";
             this.guna2Panel9.Padding = new System.Windows.Forms.Padding(16, 6, 16, 6);
             this.guna2Panel9.ShadowDecoration.Parent = this.guna2Panel9;
-            this.guna2Panel9.Size = new System.Drawing.Size(418, 118);
+            this.guna2Panel9.Size = new System.Drawing.Size(752, 118);
             this.guna2Panel9.TabIndex = 5;
             // 
             // tableLayoutPanel6
@@ -1282,7 +1278,7 @@
             this.tableLayoutPanel6.RowCount = 2;
             this.tableLayoutPanel6.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 40F));
             this.tableLayoutPanel6.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel6.Size = new System.Drawing.Size(386, 106);
+            this.tableLayoutPanel6.Size = new System.Drawing.Size(720, 106);
             this.tableLayoutPanel6.TabIndex = 9;
             // 
             // guna2Panel13
@@ -1292,11 +1288,11 @@
             this.guna2Panel13.Controls.Add(this.label2);
             this.guna2Panel13.Dock = System.Windows.Forms.DockStyle.Fill;
             this.guna2Panel13.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(191)))), ((int)(((byte)(36)))));
-            this.guna2Panel13.Location = new System.Drawing.Point(294, 46);
+            this.guna2Panel13.Location = new System.Drawing.Point(546, 46);
             this.guna2Panel13.Margin = new System.Windows.Forms.Padding(6, 6, 6, 2);
             this.guna2Panel13.Name = "guna2Panel13";
             this.guna2Panel13.ShadowDecoration.Parent = this.guna2Panel13;
-            this.guna2Panel13.Size = new System.Drawing.Size(86, 58);
+            this.guna2Panel13.Size = new System.Drawing.Size(168, 58);
             this.guna2Panel13.TabIndex = 80;
             // 
             // lblRatio
@@ -1307,7 +1303,7 @@
             this.lblRatio.Location = new System.Drawing.Point(0, 26);
             this.lblRatio.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblRatio.Name = "lblRatio";
-            this.lblRatio.Size = new System.Drawing.Size(86, 32);
+            this.lblRatio.Size = new System.Drawing.Size(168, 32);
             this.lblRatio.TabIndex = 15;
             this.lblRatio.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
@@ -1319,7 +1315,7 @@
             this.label2.Location = new System.Drawing.Point(0, 0);
             this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(86, 26);
+            this.label2.Size = new System.Drawing.Size(168, 26);
             this.label2.TabIndex = 12;
             this.label2.Text = "Ratio";
             this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1331,11 +1327,11 @@
             this.guna2Panel12.Controls.Add(this.label12);
             this.guna2Panel12.Dock = System.Windows.Forms.DockStyle.Fill;
             this.guna2Panel12.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(113)))), ((int)(((byte)(113)))));
-            this.guna2Panel12.Location = new System.Drawing.Point(198, 46);
+            this.guna2Panel12.Location = new System.Drawing.Point(366, 46);
             this.guna2Panel12.Margin = new System.Windows.Forms.Padding(6, 6, 6, 2);
             this.guna2Panel12.Name = "guna2Panel12";
             this.guna2Panel12.ShadowDecoration.Parent = this.guna2Panel12;
-            this.guna2Panel12.Size = new System.Drawing.Size(84, 58);
+            this.guna2Panel12.Size = new System.Drawing.Size(168, 58);
             this.guna2Panel12.TabIndex = 81;
             // 
             // lblFailures
@@ -1346,7 +1342,7 @@
             this.lblFailures.Location = new System.Drawing.Point(0, 26);
             this.lblFailures.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblFailures.Name = "lblFailures";
-            this.lblFailures.Size = new System.Drawing.Size(84, 32);
+            this.lblFailures.Size = new System.Drawing.Size(168, 32);
             this.lblFailures.TabIndex = 14;
             this.lblFailures.Text = "00000";
             this.lblFailures.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1359,7 +1355,7 @@
             this.label12.Location = new System.Drawing.Point(0, 0);
             this.label12.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(84, 26);
+            this.label12.Size = new System.Drawing.Size(168, 26);
             this.label12.TabIndex = 11;
             this.label12.Text = "Failure";
             this.label12.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1371,11 +1367,11 @@
             this.guna2Panel11.Controls.Add(this.label11);
             this.guna2Panel11.Dock = System.Windows.Forms.DockStyle.Fill;
             this.guna2Panel11.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(74)))), ((int)(((byte)(222)))), ((int)(((byte)(128)))));
-            this.guna2Panel11.Location = new System.Drawing.Point(102, 46);
+            this.guna2Panel11.Location = new System.Drawing.Point(186, 46);
             this.guna2Panel11.Margin = new System.Windows.Forms.Padding(6, 6, 6, 2);
             this.guna2Panel11.Name = "guna2Panel11";
             this.guna2Panel11.ShadowDecoration.Parent = this.guna2Panel11;
-            this.guna2Panel11.Size = new System.Drawing.Size(84, 58);
+            this.guna2Panel11.Size = new System.Drawing.Size(168, 58);
             this.guna2Panel11.TabIndex = 80;
             // 
             // lblPass
@@ -1386,7 +1382,7 @@
             this.lblPass.Location = new System.Drawing.Point(0, 26);
             this.lblPass.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblPass.Name = "lblPass";
-            this.lblPass.Size = new System.Drawing.Size(84, 32);
+            this.lblPass.Size = new System.Drawing.Size(168, 32);
             this.lblPass.TabIndex = 13;
             this.lblPass.Text = "00000";
             this.lblPass.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1399,7 +1395,7 @@
             this.label11.Location = new System.Drawing.Point(0, 0);
             this.label11.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(84, 26);
+            this.label11.Size = new System.Drawing.Size(168, 26);
             this.label11.TabIndex = 10;
             this.label11.Text = "Pass";
             this.label11.TextAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -1415,7 +1411,7 @@
             this.guna2Panel10.Margin = new System.Windows.Forms.Padding(6, 6, 6, 2);
             this.guna2Panel10.Name = "guna2Panel10";
             this.guna2Panel10.ShadowDecoration.Parent = this.guna2Panel10;
-            this.guna2Panel10.Size = new System.Drawing.Size(84, 58);
+            this.guna2Panel10.Size = new System.Drawing.Size(168, 58);
             this.guna2Panel10.TabIndex = 79;
             // 
             // lblTotal
@@ -1426,7 +1422,7 @@
             this.lblTotal.Location = new System.Drawing.Point(0, 22);
             this.lblTotal.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblTotal.Name = "lblTotal";
-            this.lblTotal.Size = new System.Drawing.Size(84, 36);
+            this.lblTotal.Size = new System.Drawing.Size(168, 36);
             this.lblTotal.TabIndex = 12;
             this.lblTotal.Text = "00000";
             this.lblTotal.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1439,7 +1435,7 @@
             this.label10.Location = new System.Drawing.Point(0, 0);
             this.label10.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(84, 22);
+            this.label10.Size = new System.Drawing.Size(168, 22);
             this.label10.TabIndex = 9;
             this.label10.Text = "Total";
             this.label10.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1456,11 +1452,11 @@
             this.btnReset.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnReset.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(68)))), ((int)(((byte)(148)))));
             this.btnReset.HoverState.Parent = this.btnReset;
-            this.btnReset.Location = new System.Drawing.Point(288, 0);
+            this.btnReset.Location = new System.Drawing.Point(540, 0);
             this.btnReset.Margin = new System.Windows.Forms.Padding(0);
             this.btnReset.Name = "btnReset";
             this.btnReset.ShadowDecoration.Parent = this.btnReset;
-            this.btnReset.Size = new System.Drawing.Size(98, 40);
+            this.btnReset.Size = new System.Drawing.Size(180, 40);
             this.btnReset.TabIndex = 15;
             this.btnReset.Tag = "3";
             this.btnReset.Text = "Reset";
@@ -1475,7 +1471,7 @@
             this.label17.Location = new System.Drawing.Point(2, 0);
             this.label17.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label17.Name = "label17";
-            this.label17.Size = new System.Drawing.Size(284, 40);
+            this.label17.Size = new System.Drawing.Size(536, 40);
             this.label17.TabIndex = 8;
             this.label17.Text = "Statistical";
             this.label17.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -1493,7 +1489,7 @@
             this.guna2Panel6.Name = "guna2Panel6";
             this.guna2Panel6.Padding = new System.Windows.Forms.Padding(16, 10, 16, 10);
             this.guna2Panel6.ShadowDecoration.Parent = this.guna2Panel6;
-            this.guna2Panel6.Size = new System.Drawing.Size(418, 90);
+            this.guna2Panel6.Size = new System.Drawing.Size(752, 90);
             this.guna2Panel6.TabIndex = 2;
             // 
             // tableLayoutPanel3
@@ -1512,7 +1508,7 @@
             this.tableLayoutPanel3.Name = "tableLayoutPanel3";
             this.tableLayoutPanel3.RowCount = 1;
             this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel3.Size = new System.Drawing.Size(386, 40);
+            this.tableLayoutPanel3.Size = new System.Drawing.Size(720, 40);
             this.tableLayoutPanel3.TabIndex = 9;
             // 
             // btnSetJob
@@ -1526,7 +1522,7 @@
             this.btnSetJob.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSetJob.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(68)))), ((int)(((byte)(148)))));
             this.btnSetJob.HoverState.Parent = this.btnSetJob;
-            this.btnSetJob.Location = new System.Drawing.Point(296, 0);
+            this.btnSetJob.Location = new System.Drawing.Point(630, 0);
             this.btnSetJob.Margin = new System.Windows.Forms.Padding(0);
             this.btnSetJob.Name = "btnSetJob";
             this.btnSetJob.ShadowDecoration.Parent = this.btnSetJob;
@@ -1577,7 +1573,7 @@
             this.txtJobID.ShadowDecoration.Depth = 3;
             this.txtJobID.ShadowDecoration.Enabled = true;
             this.txtJobID.ShadowDecoration.Parent = this.txtJobID;
-            this.txtJobID.Size = new System.Drawing.Size(168, 28);
+            this.txtJobID.Size = new System.Drawing.Size(502, 28);
             this.txtJobID.TabIndex = 36;
             this.txtJobID.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txtJobID.Enter += new System.EventHandler(this.txtJobID_Enter);
@@ -1591,24 +1587,25 @@
             this.label8.Location = new System.Drawing.Point(16, 10);
             this.label8.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(386, 30);
+            this.label8.Size = new System.Drawing.Size(720, 30);
             this.label8.TabIndex = 8;
             this.label8.Text = "JOB ID INFORMATION";
             // 
-            // guna2Panel1
+            // pnResultImage
             // 
-            this.guna2Panel1.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(68)))), ((int)(((byte)(148)))));
-            this.guna2Panel1.BorderRadius = 5;
-            this.guna2Panel1.BorderThickness = 2;
-            this.guna2Panel1.Controls.Add(this.guna2Panel14);
-            this.guna2Panel1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.guna2Panel1.Location = new System.Drawing.Point(0, 0);
-            this.guna2Panel1.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
-            this.guna2Panel1.Name = "guna2Panel1";
-            this.guna2Panel1.Padding = new System.Windows.Forms.Padding(4);
-            this.guna2Panel1.ShadowDecoration.Parent = this.guna2Panel1;
-            this.guna2Panel1.Size = new System.Drawing.Size(834, 589);
-            this.guna2Panel1.TabIndex = 1;
+            this.pnResultImage.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(68)))), ((int)(((byte)(148)))));
+            this.pnResultImage.BorderRadius = 5;
+            this.pnResultImage.BorderThickness = 2;
+            this.pnResultImage.Controls.Add(this.pnPicImage);
+            this.pnResultImage.Controls.Add(this.guna2Panel14);
+            this.pnResultImage.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnResultImage.Location = new System.Drawing.Point(0, 0);
+            this.pnResultImage.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
+            this.pnResultImage.Name = "pnResultImage";
+            this.pnResultImage.Padding = new System.Windows.Forms.Padding(4);
+            this.pnResultImage.ShadowDecoration.Parent = this.pnResultImage;
+            this.pnResultImage.Size = new System.Drawing.Size(500, 589);
+            this.pnResultImage.TabIndex = 1;
             // 
             // guna2Panel14
             // 
@@ -1618,22 +1615,19 @@
             this.guna2Panel14.Margin = new System.Windows.Forms.Padding(2);
             this.guna2Panel14.Name = "guna2Panel14";
             this.guna2Panel14.ShadowDecoration.Parent = this.guna2Panel14;
-            this.guna2Panel14.Size = new System.Drawing.Size(826, 114);
+            this.guna2Panel14.Size = new System.Drawing.Size(492, 114);
             this.guna2Panel14.TabIndex = 79;
             // 
             // tableLayoutPanel7
             // 
-            this.tableLayoutPanel7.ColumnCount = 4;
-            this.tableLayoutPanel7.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
-            this.tableLayoutPanel7.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 10F));
-            this.tableLayoutPanel7.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 35F));
-            this.tableLayoutPanel7.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 35F));
+            this.tableLayoutPanel7.ColumnCount = 3;
+            this.tableLayoutPanel7.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 23.80952F));
+            this.tableLayoutPanel7.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 23.80952F));
+            this.tableLayoutPanel7.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 52.38095F));
             this.tableLayoutPanel7.Controls.Add(this.picStsResult, 0, 1);
             this.tableLayoutPanel7.Controls.Add(this.label1, 0, 0);
             this.tableLayoutPanel7.Controls.Add(this.label7, 2, 0);
-            this.tableLayoutPanel7.Controls.Add(this.label9, 3, 0);
             this.tableLayoutPanel7.Controls.Add(this.pnStsResult, 2, 1);
-            this.tableLayoutPanel7.Controls.Add(this.guna2Panel16, 3, 1);
             this.tableLayoutPanel7.Controls.Add(this.lblStsResult, 1, 1);
             this.tableLayoutPanel7.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel7.Location = new System.Drawing.Point(0, 0);
@@ -1642,18 +1636,18 @@
             this.tableLayoutPanel7.RowCount = 2;
             this.tableLayoutPanel7.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
             this.tableLayoutPanel7.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel7.Size = new System.Drawing.Size(826, 114);
+            this.tableLayoutPanel7.Size = new System.Drawing.Size(492, 114);
             this.tableLayoutPanel7.TabIndex = 0;
             // 
             // picStsResult
             // 
             this.picStsResult.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.picStsResult.Location = new System.Drawing.Point(46, 36);
-            this.picStsResult.Margin = new System.Windows.Forms.Padding(46, 6, 44, 6);
+            this.picStsResult.Location = new System.Drawing.Point(20, 36);
+            this.picStsResult.Margin = new System.Windows.Forms.Padding(20, 6, 20, 6);
             this.picStsResult.Name = "picStsResult";
             this.picStsResult.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
             this.picStsResult.ShadowDecoration.Parent = this.picStsResult;
-            this.picStsResult.Size = new System.Drawing.Size(75, 72);
+            this.picStsResult.Size = new System.Drawing.Size(77, 72);
             this.picStsResult.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.picStsResult.TabIndex = 3;
             this.picStsResult.TabStop = false;
@@ -1666,7 +1660,7 @@
             this.label1.Location = new System.Drawing.Point(2, 0);
             this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(161, 30);
+            this.label1.Size = new System.Drawing.Size(113, 30);
             this.label1.TabIndex = 2;
             this.label1.Text = "STATUS RESULT";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1676,26 +1670,13 @@
             this.label7.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label7.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(68)))), ((int)(((byte)(148)))));
-            this.label7.Location = new System.Drawing.Point(249, 0);
+            this.label7.Location = new System.Drawing.Point(236, 0);
             this.label7.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(285, 30);
+            this.label7.Size = new System.Drawing.Size(254, 30);
             this.label7.TabIndex = 4;
             this.label7.Text = "RESULT DATA";
             this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label9
-            // 
-            this.label9.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label9.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(68)))), ((int)(((byte)(148)))));
-            this.label9.Location = new System.Drawing.Point(538, 0);
-            this.label9.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(286, 30);
-            this.label9.TabIndex = 5;
-            this.label9.Text = "REFERENCE DATA";
-            this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // pnStsResult
             // 
@@ -1705,12 +1686,12 @@
             this.pnStsResult.Controls.Add(this.lblResultData);
             this.pnStsResult.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnStsResult.FillColor = System.Drawing.Color.White;
-            this.pnStsResult.Location = new System.Drawing.Point(267, 40);
+            this.pnStsResult.Location = new System.Drawing.Point(254, 40);
             this.pnStsResult.Margin = new System.Windows.Forms.Padding(20, 10, 20, 6);
             this.pnStsResult.Name = "pnStsResult";
             this.pnStsResult.Padding = new System.Windows.Forms.Padding(2);
             this.pnStsResult.ShadowDecoration.Parent = this.pnStsResult;
-            this.pnStsResult.Size = new System.Drawing.Size(249, 68);
+            this.pnStsResult.Size = new System.Drawing.Size(218, 68);
             this.pnStsResult.TabIndex = 38;
             // 
             // lblResultData
@@ -1721,47 +1702,18 @@
             this.lblResultData.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblResultData.Name = "lblResultData";
             this.lblResultData.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.lblResultData.Size = new System.Drawing.Size(245, 64);
+            this.lblResultData.Size = new System.Drawing.Size(214, 64);
             this.lblResultData.TabIndex = 0;
             this.lblResultData.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // guna2Panel16
-            // 
-            this.guna2Panel16.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
-            this.guna2Panel16.BorderRadius = 10;
-            this.guna2Panel16.BorderThickness = 1;
-            this.guna2Panel16.Controls.Add(this.txtRefData);
-            this.guna2Panel16.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.guna2Panel16.FillColor = System.Drawing.Color.White;
-            this.guna2Panel16.Location = new System.Drawing.Point(556, 40);
-            this.guna2Panel16.Margin = new System.Windows.Forms.Padding(20, 10, 20, 6);
-            this.guna2Panel16.Name = "guna2Panel16";
-            this.guna2Panel16.Padding = new System.Windows.Forms.Padding(2);
-            this.guna2Panel16.ShadowDecoration.Parent = this.guna2Panel16;
-            this.guna2Panel16.Size = new System.Drawing.Size(250, 68);
-            this.guna2Panel16.TabIndex = 39;
-            // 
-            // txtRefData
-            // 
-            this.txtRefData.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.txtRefData.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.txtRefData.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtRefData.Location = new System.Drawing.Point(2, 2);
-            this.txtRefData.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.txtRefData.Name = "txtRefData";
-            this.txtRefData.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.txtRefData.Size = new System.Drawing.Size(246, 64);
-            this.txtRefData.TabIndex = 0;
-            this.txtRefData.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblStsResult
             // 
             this.lblStsResult.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblStsResult.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblStsResult.Location = new System.Drawing.Point(167, 32);
+            this.lblStsResult.Location = new System.Drawing.Point(119, 32);
             this.lblStsResult.Margin = new System.Windows.Forms.Padding(2);
             this.lblStsResult.Name = "lblStsResult";
-            this.lblStsResult.Size = new System.Drawing.Size(78, 80);
+            this.lblStsResult.Size = new System.Drawing.Size(113, 80);
             this.lblStsResult.TabIndex = 40;
             this.lblStsResult.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
@@ -1820,21 +1772,21 @@
             this.dgvUser.AllowUserToDeleteRows = false;
             this.dgvUser.AllowUserToResizeColumns = false;
             this.dgvUser.AllowUserToResizeRows = false;
-            dataGridViewCellStyle8.BackColor = System.Drawing.Color.White;
-            this.dgvUser.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle8;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.White;
+            this.dgvUser.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvUser.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvUser.BackgroundColor = System.Drawing.Color.White;
             this.dgvUser.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dgvUser.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
             this.dgvUser.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle9.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle9.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(51)))), ((int)(((byte)(153)))));
-            dataGridViewCellStyle9.SelectionBackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle9.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(51)))), ((int)(((byte)(153)))));
-            dataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvUser.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle9;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(51)))), ((int)(((byte)(153)))));
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(51)))), ((int)(((byte)(153)))));
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvUser.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             this.dgvUser.ColumnHeadersHeight = 45;
             this.dgvUser.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dataGridViewImageColumn1,
@@ -1845,14 +1797,14 @@
             this.dataGridViewTextBoxColumn4,
             this.dataGridViewTextBoxColumn5,
             this.dataGridViewTextBoxColumn6});
-            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle10.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle10.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle10.ForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle10.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(229)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle10.SelectionForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle10.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvUser.DefaultCellStyle = dataGridViewCellStyle10;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(229)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvUser.DefaultCellStyle = dataGridViewCellStyle3;
             this.dgvUser.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvUser.EnableHeadersVisualStyles = false;
             this.dgvUser.GridColor = System.Drawing.Color.LightGray;
@@ -2333,23 +2285,23 @@
             this.dgvMasterData.AllowUserToDeleteRows = false;
             this.dgvMasterData.AllowUserToResizeColumns = false;
             this.dgvMasterData.AllowUserToResizeRows = false;
-            dataGridViewCellStyle11.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle11.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(229)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle11.SelectionForeColor = System.Drawing.Color.Black;
-            this.dgvMasterData.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle11;
+            dataGridViewCellStyle4.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(229)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.Black;
+            this.dgvMasterData.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
             this.dgvMasterData.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.DisplayedCells;
             this.dgvMasterData.BackgroundColor = System.Drawing.Color.White;
             this.dgvMasterData.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dgvMasterData.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
             this.dgvMasterData.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle12.BackColor = System.Drawing.Color.Empty;
-            dataGridViewCellStyle12.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle12.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(52)))), ((int)(((byte)(152)))));
-            dataGridViewCellStyle12.SelectionBackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle12.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(51)))), ((int)(((byte)(153)))));
-            dataGridViewCellStyle12.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvMasterData.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle12;
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = System.Drawing.Color.Empty;
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(52)))), ((int)(((byte)(152)))));
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(51)))), ((int)(((byte)(153)))));
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvMasterData.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
             this.dgvMasterData.ColumnHeadersHeight = 45;
             this.dgvMasterData.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dgvMasterData.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -2358,14 +2310,14 @@
             this.productCode,
             this.digitCode,
             this.version});
-            dataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle13.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle13.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle13.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(69)))), ((int)(((byte)(94)))));
-            dataGridViewCellStyle13.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(229)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle13.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(69)))), ((int)(((byte)(94)))));
-            dataGridViewCellStyle13.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvMasterData.DefaultCellStyle = dataGridViewCellStyle13;
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(69)))), ((int)(((byte)(94)))));
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(229)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(69)))), ((int)(((byte)(94)))));
+            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvMasterData.DefaultCellStyle = dataGridViewCellStyle6;
             this.dgvMasterData.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvMasterData.EnableHeadersVisualStyles = false;
             this.dgvMasterData.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(229)))), ((int)(((byte)(255)))));
@@ -2373,14 +2325,14 @@
             this.dgvMasterData.Margin = new System.Windows.Forms.Padding(2);
             this.dgvMasterData.Name = "dgvMasterData";
             this.dgvMasterData.ReadOnly = true;
-            dataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle14.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle14.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle14.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle14.SelectionBackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle14.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle14.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvMasterData.RowHeadersDefaultCellStyle = dataGridViewCellStyle14;
+            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle7.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle7.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle7.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvMasterData.RowHeadersDefaultCellStyle = dataGridViewCellStyle7;
             this.dgvMasterData.RowHeadersVisible = false;
             this.dgvMasterData.RowHeadersWidth = 51;
             this.dgvMasterData.RowTemplate.DividerHeight = 3;
@@ -2507,6 +2459,15 @@
             this.columnHeader3.Text = "Message";
             this.columnHeader3.Width = 800;
             // 
+            // pnPicImage
+            // 
+            this.pnPicImage.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnPicImage.Location = new System.Drawing.Point(4, 4);
+            this.pnPicImage.Name = "pnPicImage";
+            this.pnPicImage.ShadowDecoration.Parent = this.pnPicImage;
+            this.pnPicImage.Size = new System.Drawing.Size(492, 467);
+            this.pnPicImage.TabIndex = 80;
+            // 
             // frmMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
@@ -2560,12 +2521,11 @@
             this.guna2Panel6.ResumeLayout(false);
             this.tableLayoutPanel3.ResumeLayout(false);
             this.tableLayoutPanel3.PerformLayout();
-            this.guna2Panel1.ResumeLayout(false);
+            this.pnResultImage.ResumeLayout(false);
             this.guna2Panel14.ResumeLayout(false);
             this.tableLayoutPanel7.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.picStsResult)).EndInit();
             this.pnStsResult.ResumeLayout(false);
-            this.guna2Panel16.ResumeLayout(false);
             this.tabPage6.ResumeLayout(false);
             this.tabPage3.ResumeLayout(false);
             this.guna2Panel3.ResumeLayout(false);
@@ -2602,7 +2562,7 @@
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.PictureBox pictureBox2;
         private System.Windows.Forms.Label label5;
-        private Guna.UI2.WinForms.Guna2Panel guna2Panel1;
+        private Guna.UI2.WinForms.Guna2Panel pnResultImage;
         private Guna.UI2.WinForms.Guna2CirclePictureBox picStsResult;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Label lblStsPLC;
@@ -2687,11 +2647,8 @@
         private Guna.UI2.WinForms.Guna2Panel guna2Panel14;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel7;
-        private System.Windows.Forms.Label label9;
         private Guna.UI2.WinForms.Guna2Panel pnStsResult;
         private System.Windows.Forms.Label lblResultData;
-        private Guna.UI2.WinForms.Guna2Panel guna2Panel16;
-        private System.Windows.Forms.Label txtRefData;
         private System.Windows.Forms.Label lblStsResult;
         private System.Windows.Forms.Label lblRatio;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel8;
@@ -2719,6 +2676,7 @@
         private System.Windows.Forms.TabPage tabPage6;
         private Guna.UI2.WinForms.Guna2Panel pnViewer;
         private Guna.UI2.WinForms.Guna2Button guna2Button1;
+        private Guna.UI2.WinForms.Guna2Panel pnPicImage;
     }
 }
 

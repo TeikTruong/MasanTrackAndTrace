@@ -70,7 +70,7 @@ namespace TrackAndTrace
             frmMain mainForm = (frmMain)Application.OpenForms["frmMain"];
             sqlName = mainForm.sqlName;
             
-            lblUser.Text = userinfor.Role + " - " + userinfor.Fullname;
+            //lblUser.Text = userinfor.Role + " - " + userinfor.Fullname;
         }
 
         private void timer1_Tick(object sender, EventArgs e)

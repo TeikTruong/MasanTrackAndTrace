@@ -16,7 +16,8 @@ using HslCommunication;
 using HslCommunication.ModBus;
 using HslCommunication.Profinet.Melsec;
 using HslCommunication.Profinet.Siemens;
-using OCRMaster;
+using TrackAndTrace.Helpers;
+using TrackAndTrace.Models;
 
 
 namespace TrackAndTrace
@@ -27,13 +28,13 @@ namespace TrackAndTrace
         public Config config = new Config();
         private int _startTicks;
         private bool ws_isConnected = false, IS_Connected = false, b_fistcycle = true, b_ChangeRef = false, b_UpdateResult = false, b_SetJob = false, last_Req = false;
-        private bool ws_isReconnecting = false, Fx5u_IsConnect = false;
+        private bool ws_isReconnecting = false, s7_IsConnect = false;
         private bool b_ChangeTime = false;
-        private MelsecMcNet plc;
+        private SiemensS7Net plc;
 
         private Task _worker;
-        private Fx5uTagIn fx5_Status = new Fx5uTagIn();
-        private Fx5uTagOut fx5_Control = new Fx5uTagOut();
+        private S7PLCTagIn s7_Status = new S7PLCTagIn();
+        private S7PLCTagOut s7_Control = new S7PLCTagOut();
         private CancellationTokenSource cts = new CancellationTokenSource();
         public VirtualKeyboardForm keyboardForm = new VirtualKeyboardForm();
         private readonly object _lock = new object();
@@ -46,7 +47,7 @@ namespace TrackAndTrace
             InitializeComponent();
             config = ConfigLoader.Load();
             InitializeTabs();
-            
+            InitializaDMR();
         }
 
         #region Tabcontrol
@@ -88,18 +89,28 @@ namespace TrackAndTrace
 
         private async void frmMain_Load(object sender, EventArgs e)
         {
+            
             CleanupHelper.DeleteOldItems(config.ImagePath, 7);
             sqlName = config.LocalDB;
             lblUser.Text = "Operator - System";
             //AddLog("Start up", "Application is Start Up");
-            _ = ConnectFx5u();
-            _ = Fx5uWorkerLoop(cts.Token);
+            _ = ConnectS7();
+            _ = S7WorkerLoop(cts.Token);
             _ = UpdateUI(cts.Token);
-            ccbProdName_DropDown(sender, e);
-            ccbProdName.SelectedIndex = 0;
+            //ccbProdName_DropDown(sender, e);
+            //ccbProdName.SelectedIndex = 0;
         }
         #region Page Main
-        #region Initialize Vision Camera
+        private void InitializaDMR()
+        {
+            var frm = new frmDataman()
+            {
+                TopLevel = false,
+                Dock = DockStyle.Fill,
+            };
+            pnPicImage.Controls.Add(frm);
+            frm.Show();
+        }
        
         
         private async Task UpdateUI(CancellationToken token)
@@ -111,27 +122,27 @@ namespace TrackAndTrace
                 this.BeginInvoke(new Action(() =>
                 {
                     
-                    SetConnectUI(icPLC, lblStsPLC, Fx5u_IsConnect, "PLC is connected", "PLC is disconnected");
+                    SetConnectUI(icPLC, lblStsPLC, s7_IsConnect, "PLC is connected", "PLC is disconnected");
                     //icOnline.IconLeft = CogInput.Online ? circlegreen : circleorange;
                     //icOnline.Text = CogInput.Online ? "Vision is Online" : "Vision is Offline";
-                    ChangeStatusButton(btnActiveCamera, fx5_Status.ActiveCamera);
-                    ChangeStatusButton(btnActiveReject, fx5_Status.ActiveReject);
-                    if (!b_SetJob) txtJobID.Text = fx5_Status.JobID.ToString();
+                    ChangeStatusButton(btnActiveCamera, s7_Status.ActiveCamera);
+                    //ChangeStatusButton(btnActiveReject, s7_Status.ActiveReject);
+                   
 
-                    lblTotal.Text = fx5_Status.Total.ToString(); lblPass.Text = fx5_Status.Pass.ToString(); lblFailures.Text = fx5_Status.Fail.ToString();
-                    string refstr = ConvertUshortToString(fx5_Status.RefString);
-                    txtRefData.Text = refstr;
+                    lblTotal.Text = s7_Status.Total.ToString(); lblPass.Text = s7_Status.Pass.ToString(); lblFailures.Text = s7_Status.Fail.ToString();
+                   // string refstr = ConvertUshortToString(s7_Status.RefString);
+                    //txtRefData.Text = refstr;
                     lblprocesstime.Text = processtime.ToString("0.00") + " ms";
-                    if (fx5_Status.Total > 0)
+                    if (s7_Status.Total > 0)
                     { 
-                        var ratio = (double)fx5_Status.Pass / fx5_Status.Total * 100;
+                        var ratio = (double)s7_Status.Pass / s7_Status.Total * 100;
                         lblRatio.Text = ratio.ToString("0.00") + " %";
                     }else lblRatio.Text = "0.00 %";
                     if (!b_ChangeTime)
                     {
-                        txtDelayCamera.Text = fx5_Status.CameraDelay.ToString();
-                        txtRejectDelay.Text = fx5_Status.RejetDelay.ToString();
-                        txtTimingReject.Text = fx5_Status.RejectTiming.ToString();
+                        txtDelayCamera.Text = s7_Status.TriggerDelay.ToString();
+                        //txtRejectDelay.Text = s7_Status.RejetDelay.ToString();
+                        //txtTimingReject.Text = s7_Status.RejectTiming.ToString();
                     }
 
                     while (resultQueue.TryDequeue(out var result))
@@ -167,17 +178,17 @@ namespace TrackAndTrace
                 await Task.Delay(100, token);
             }
         }
-        #endregion
-        private OperateResult ConnectFx5u()
+
+        private OperateResult ConnectS7()
         {
-           plc?.ConnectClose();
-            plc = new MelsecMcNet(config.IpPLC, config.PLC_Port);
+            plc?.ConnectClose();
+            plc = new SiemensS7Net(SiemensPLCS.S1200, config.IpPLC);
             var result = plc.ConnectServer();
-            if (result.IsSuccess) Fx5u_IsConnect = true;
-            else Fx5u_IsConnect = false;
+            if (result.IsSuccess) s7_IsConnect = true;
+            else s7_IsConnect = false;
             return result;
         }
-        private async Task Fx5uWorkerLoop(CancellationToken token)
+        private async Task S7WorkerLoop(CancellationToken token)
         {
             while (!token.IsCancellationRequested)
             {
@@ -185,12 +196,12 @@ namespace TrackAndTrace
                 Stopwatch.Restart();
                 try
                 {
-                    if (!Fx5u_IsConnect)
+                    if (!s7_IsConnect)
                     {
-                        var result = ConnectFx5u();
+                        var result = ConnectS7();
                         if (!result.IsSuccess)
                         {
-                            Fx5u_IsConnect = false;
+                            s7_IsConnect = false;
                             await Task.Delay(3000, token).ConfigureAwait(false);
                             Stopwatch.Stop();
                             continue;
@@ -198,51 +209,51 @@ namespace TrackAndTrace
                         await Task.Delay(1000, token).ConfigureAwait(false);
                     }
 
-                    ushort[] wr_data;
+                    byte[] wr_data;
                     lock(_lock)
                     {
-                        wr_data = DataMapper.TargetToArrayUshort(fx5_Control, 75);
+                        wr_data = DataMapper.TargetToArrayByte(s7_Control, 178);
                     }
-                    var wr = plc.Write("D2100", wr_data);
-                    if (wr.IsSuccess) Fx5u_IsConnect = true;
-                    else if (wr.ErrorCode < 0) Fx5u_IsConnect = false;
-                    var rd_data = plc.ReadUInt16("D2000", 85);
+                    var wr = plc.Write("DB2.DBB264", wr_data);
+                    if (wr.IsSuccess) s7_IsConnect = true;
+                    else if (wr.ErrorCode < 0) s7_IsConnect = false;
+                    var rd_data = plc.Read("DB2.DBB0", 264);
                     if (rd_data.IsSuccess)
                     {
-                        DataMapper.ArrayUshortToTarget(fx5_Status, rd_data.Content);
-                        Fx5u_IsConnect = true;
+                        DataMapper.ArrayByteToTarget(s7_Status, rd_data.Content);
+                        s7_IsConnect = true;
                     }
-                    else if (rd_data.ErrorCode < 0) Fx5u_IsConnect = false;
-                    if (fx5_Status.ResultValid && !b_UpdateResult)
-                    {
-                        string ReadString = ConvertUshortToString(fx5_Status.ReadString);
-                        string RefString = ConvertUshortToString(fx5_Status.RefString);
+                    else if (rd_data.ErrorCode < 0) s7_IsConnect = false;
+                    //if (s7_Status.ResultValid && !b_UpdateResult)
+                    //{
+                    //    string ReadString = ConvertUshortToString(s7_Status.ReadString);
+                    //    string RefString = ConvertUshortToString(s7_Status.RefString);
                         
-                        string inspecname = "Unk";
-                        switch (fx5_Status.Result)
-                        {
-                            case 1:
-                                inspecname = "Pass";
-                                break;
-                            case 2:
-                                inspecname = "Fail";
-                                break;
-                            case 4:
-                                inspecname = "Fail";
-                                break;
-                            default:
-                                inspecname = "Unk";
-                                break;
-                        }
-                        resultQueue.Enqueue((DateTime.Now, RefString, ReadString, inspecname));
-                    }
-                    b_UpdateResult = fx5_Status.ResultValid;
-                    fx5_Control.ResultValidAck = fx5_Status.ResultValid;
+                    //    string inspecname = "Unk";
+                    //    switch (s7_Status.Result)
+                    //    {
+                    //        case 1:
+                    //            inspecname = "Pass";
+                    //            break;
+                    //        case 2:
+                    //            inspecname = "Fail";
+                    //            break;
+                    //        case 4:
+                    //            inspecname = "Fail";
+                    //            break;
+                    //        default:
+                    //            inspecname = "Unk";
+                    //            break;
+                    //    }
+                    //    resultQueue.Enqueue((DateTime.Now, RefString, ReadString, inspecname));
+                    //}
+                    //b_UpdateResult = s7_Status.ResultValid;
+                    //s7_Control.ResultValidAck = s7_Status.ResultValid;
 
                 }
                 catch (Exception ex)
                 {
-                    Fx5u_IsConnect = false;
+                    s7_IsConnect = false;
                 }
 
                 await Task.Delay(10, token).ConfigureAwait(false);
@@ -268,22 +279,22 @@ namespace TrackAndTrace
 
         private async void btnActiveCamera_Click(object sender, EventArgs e)
         {
-            fx5_Control.btnTrigger = true;
+            s7_Control.btnTrigger = true;
             await Task.Delay(100); // Đợi một chút để đảm bảo TriggerEnable được gửi đi
-            fx5_Control.btnTrigger = false;
+            s7_Control.btnTrigger = false;
         }
         private async void btnActiveReject_Click(object sender, EventArgs e)
         {
-            fx5_Control.btnReject = true;
+            s7_Control.btnReject = true;
             await Task.Delay(100); // Đợi một chút để đảm bảo ActiveReject được gửi đi
-            fx5_Control.btnReject = false;
+            s7_Control.btnReject = false;
         }
 
         private async void btnReset_Click(object sender, EventArgs e)
         {
-            fx5_Control.RstCounter = true;
+            s7_Control.RstCounter = true;
             await Task.Delay(100); // Đợi một chút để đảm bảo RstCounter được gửi đi
-            fx5_Control.RstCounter = false;
+            s7_Control.RstCounter = false;
         }
 
 
@@ -320,12 +331,12 @@ namespace TrackAndTrace
         {
             int delayTrigger, delayReject, timingPusher;
             if (!int.TryParse(txtDelayCamera.Text, out delayTrigger) || !int.TryParse(txtRejectDelay.Text, out delayReject) || !int.TryParse(txtTimingReject.Text, out timingPusher)) return;
-            fx5_Control.CameraDelay = (ushort)delayTrigger;
-            fx5_Control.RejectDelay = (ushort)delayReject;
-            fx5_Control.RejectTiming = (ushort)timingPusher;
-            fx5_Control.SetTime = true;
+            s7_Control.TriggerDelay = delayTrigger;
+            s7_Control.RejectDelay = delayReject;
+            s7_Control.RejectTiming = timingPusher;
+            s7_Control.SetTime = true;
             await Task.Delay(100);
-            fx5_Control.SetTime = false;
+            s7_Control.SetTime = false;
             b_ChangeTime = false;
         }
         private void txtDelayCamera_Enter(object sender, EventArgs e)
@@ -853,22 +864,6 @@ namespace TrackAndTrace
 
         }
 
-        #region Creat Randome Code
-        private string GenerateRandomSHA256(int length)
-        {
-            byte[] randomBytes = new byte[16]; // 16 byte = 128 bit (an toàn)
-            using (var rng = RandomNumberGenerator.Create())
-            {
-                rng.GetBytes(randomBytes);
-            }
-
-            using (SHA256 sha256 = SHA256.Create())
-            {
-                byte[] hashBytes = sha256.ComputeHash(randomBytes);
-                return "MKT" + BitConverter.ToString(hashBytes).Replace("-", "").Substring(0, length);
-            }
-        }
-        #endregion
 
 
         private void txtJobID_KeyPress(object sender, KeyPressEventArgs e)
@@ -893,19 +888,12 @@ namespace TrackAndTrace
 
         private async void btnSetJob_Click(object sender, EventArgs e)
         {
-            ushort jobid = 0;
-            if (!ushort.TryParse(txtJobID.Text, out jobid)) return;
-         
-            fx5_Control.JobID = jobid;
-            fx5_Control.SetJob = true;
-            await Task.Delay(100);
-            fx5_Control.SetJob = false;
-            b_SetJob = false;
+           
         }
 
         int jobid = 0, delaycamera =0, delayreject = 0;
 
-        private void guna2Button1_Click(object sender, EventArgs e)
+        private void btnAbout_Click(object sender, EventArgs e)
         {
             frmAbout frm = new frmAbout();
             frm.ShowDialog(this);
@@ -944,11 +932,7 @@ namespace TrackAndTrace
         }
         private async Task Applypara()
         {
-            if (jobid <= 0) return;
-            fx5_Control.JobID = (ushort)jobid;
-            fx5_Control.SetJob = true;
-            await Task.Delay(100);
-            fx5_Control.SetTime = false;
+      
         }
         private void ccbProdName_DropDown(object sender, EventArgs e)
         {
@@ -957,26 +941,10 @@ namespace TrackAndTrace
 
         private async Task SendRef(string value)
         {
-            ushort[] data = WriteDatatoPLC(value);
-            fx5_Control.RefString = data;
-            fx5_Control.SetUserData = true;
-            await Task.Delay(100);
-            fx5_Control.SetUserData = false;
+            
         }
 
-        private void txtRefData_Click(object sender, EventArgs e)
-        {
-            using (ReferenceInput inputForm = new ReferenceInput())
-            {
-                inputForm.InputText = txtRefData.Text.Replace("\n", Environment.NewLine);
-                if (inputForm.ShowDialog(this) == DialogResult.OK)
-                {
-                    var strend = inputForm.InputText.Trim().Replace("\r\n","\n");
-                    txtRefData.Text = strend;
-                    SendRef(strend).ConfigureAwait(false);
-                }
-            }
-        }
+      
 
         private void timer1_Tick(object sender, EventArgs e)
         {
@@ -986,8 +954,8 @@ namespace TrackAndTrace
             var sheflife = config.SheftLife;
             lblRealTime.Text = DateTime.Now.ToString("HH:mm:ss dd.MM.yyyy");
             var refString = config.LineName + DateTime.Now.ToString("HH") + "NSX" + DateTime.Now.ToString("ddMMyy") + "\n" + DateTime.Now.ToString("mm") + "HSD" + DateTime.Now.AddDays(sheflife).ToString("ddMMyy");
-            txtRefData.Text = refString;
-            SendRef(refString).ConfigureAwait(false);
+            
+            
         }
 
 
