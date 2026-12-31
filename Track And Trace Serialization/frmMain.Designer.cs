@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmMain));
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
@@ -37,6 +36,7 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmMain));
             this.pnHeader = new Guna.UI2.WinForms.Guna2ShadowPanel();
             this.lblTitle = new System.Windows.Forms.Label();
             this.lblprocesstime = new System.Windows.Forms.Label();
@@ -67,9 +67,7 @@
             this.tabPage1 = new System.Windows.Forms.TabPage();
             this.label14 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
-            this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.label5 = new System.Windows.Forms.Label();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.tabPage2 = new System.Windows.Forms.TabPage();
             this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
             this.guna2Panel2 = new Guna.UI2.WinForms.Guna2Panel();
@@ -120,7 +118,6 @@
             this.guna2Panel1 = new Guna.UI2.WinForms.Guna2Panel();
             this.guna2Panel14 = new Guna.UI2.WinForms.Guna2Panel();
             this.tableLayoutPanel7 = new System.Windows.Forms.TableLayoutPanel();
-            this.picStsResult = new Guna.UI2.WinForms.Guna2CirclePictureBox();
             this.label1 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
@@ -134,8 +131,6 @@
             this.tabPage3 = new System.Windows.Forms.TabPage();
             this.guna2Panel3 = new Guna.UI2.WinForms.Guna2Panel();
             this.dgvUser = new Guna.UI2.WinForms.Guna2DataGridView();
-            this.dataGridViewImageColumn1 = new System.Windows.Forms.DataGridViewImageColumn();
-            this.dataGridViewImageColumn2 = new System.Windows.Forms.DataGridViewImageColumn();
             this.dataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dataGridViewTextBoxColumn3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -143,8 +138,6 @@
             this.dataGridViewTextBoxColumn5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dataGridViewTextBoxColumn6 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.guna2ShadowPanel3 = new Guna.UI2.WinForms.Guna2ShadowPanel();
-            this.btnRefreshUser = new Guna.UI2.WinForms.Guna2Button();
-            this.btnAddUser = new Guna.UI2.WinForms.Guna2Button();
             this.tabPage4 = new System.Windows.Forms.TabPage();
             this.tableLayoutPanel8 = new System.Windows.Forms.TableLayoutPanel();
             this.guna2Panel4 = new Guna.UI2.WinForms.Guna2Panel();
@@ -171,6 +164,13 @@
             this.columnHeader1 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.columnHeader2 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.columnHeader3 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.dataGridViewImageColumn1 = new System.Windows.Forms.DataGridViewImageColumn();
+            this.dataGridViewImageColumn2 = new System.Windows.Forms.DataGridViewImageColumn();
+            this.pictureBox2 = new System.Windows.Forms.PictureBox();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.picStsResult = new Guna.UI2.WinForms.Guna2CirclePictureBox();
+            this.btnRefreshUser = new Guna.UI2.WinForms.Guna2Button();
+            this.btnAddUser = new Guna.UI2.WinForms.Guna2Button();
             this.pnHeader.SuspendLayout();
             this.mainLayout.SuspendLayout();
             this.guna2Panel5.SuspendLayout();
@@ -182,8 +182,6 @@
             this.pnMain.SuspendLayout();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.tabPage2.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
             this.guna2Panel2.SuspendLayout();
@@ -203,7 +201,6 @@
             this.guna2Panel1.SuspendLayout();
             this.guna2Panel14.SuspendLayout();
             this.tableLayoutPanel7.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.picStsResult)).BeginInit();
             this.pnStsResult.SuspendLayout();
             this.guna2Panel16.SuspendLayout();
             this.tabPage6.SuspendLayout();
@@ -217,6 +214,9 @@
             this.guna2Panel15.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvMasterData)).BeginInit();
             this.tabPage5.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picStsResult)).BeginInit();
             this.SuspendLayout();
             // 
             // pnHeader
@@ -619,7 +619,7 @@
             this.pnNav.Location = new System.Drawing.Point(2, 854);
             this.pnNav.Margin = new System.Windows.Forms.Padding(2);
             this.pnNav.Name = "pnNav";
-            this.pnNav.Padding = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.pnNav.Padding = new System.Windows.Forms.Padding(5);
             this.pnNav.ShadowDecoration.Parent = this.pnNav;
             this.pnNav.Size = new System.Drawing.Size(1592, 108);
             this.pnNav.TabIndex = 78;
@@ -666,7 +666,7 @@
             this.pnMain.Location = new System.Drawing.Point(2, 75);
             this.pnMain.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.pnMain.Name = "pnMain";
-            this.pnMain.Padding = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.pnMain.Padding = new System.Windows.Forms.Padding(5);
             this.pnMain.ShadowDecoration.Parent = this.pnMain;
             this.pnMain.Size = new System.Drawing.Size(1592, 777);
             this.pnMain.TabIndex = 79;
@@ -686,7 +686,7 @@
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.Padding = new System.Drawing.Point(0, 0);
             this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(1582, 767);
+            this.tabControl1.Size = new System.Drawing.Size(1978, 959);
             this.tabControl1.TabIndex = 2;
             // 
             // tabPage1
@@ -699,7 +699,7 @@
             this.tabPage1.Location = new System.Drawing.Point(4, 19);
             this.tabPage1.Margin = new System.Windows.Forms.Padding(0);
             this.tabPage1.Name = "tabPage1";
-            this.tabPage1.Size = new System.Drawing.Size(1574, 744);
+            this.tabPage1.Size = new System.Drawing.Size(1970, 936);
             this.tabPage1.TabIndex = 0;
             // 
             // label14
@@ -723,21 +723,10 @@
             this.label4.Location = new System.Drawing.Point(0, 0);
             this.label4.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(1574, 222);
+            this.label4.Size = new System.Drawing.Size(1970, 278);
             this.label4.TabIndex = 1;
             this.label4.Text = "OCR MASTER";
             this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // pictureBox2
-            // 
-            this.pictureBox2.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox2.Image")));
-            this.pictureBox2.Location = new System.Drawing.Point(1232, 578);
-            this.pictureBox2.Margin = new System.Windows.Forms.Padding(2);
-            this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(332, 125);
-            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox2.TabIndex = 5;
-            this.pictureBox2.TabStop = false;
             // 
             // label5
             // 
@@ -752,25 +741,13 @@
             this.label5.TabIndex = 3;
             this.label5.Text = "Power by";
             // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(418, 212);
-            this.pictureBox1.Margin = new System.Windows.Forms.Padding(2);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(722, 248);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox1.TabIndex = 2;
-            this.pictureBox1.TabStop = false;
-            // 
             // tabPage2
             // 
             this.tabPage2.Controls.Add(this.tableLayoutPanel2);
             this.tabPage2.Location = new System.Drawing.Point(4, 19);
             this.tabPage2.Margin = new System.Windows.Forms.Padding(0);
             this.tabPage2.Name = "tabPage2";
-            this.tabPage2.Size = new System.Drawing.Size(1574, 744);
+            this.tabPage2.Size = new System.Drawing.Size(1970, 936);
             this.tabPage2.TabIndex = 1;
             this.tabPage2.UseVisualStyleBackColor = true;
             // 
@@ -787,8 +764,8 @@
             this.tableLayoutPanel2.Name = "tableLayoutPanel2";
             this.tableLayoutPanel2.RowCount = 1;
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 736F));
-            this.tableLayoutPanel2.Size = new System.Drawing.Size(1574, 744);
+            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 1463F));
+            this.tableLayoutPanel2.Size = new System.Drawing.Size(1970, 936);
             this.tableLayoutPanel2.TabIndex = 3;
             // 
             // guna2Panel2
@@ -802,11 +779,11 @@
             this.guna2Panel2.Controls.Add(this.guna2Panel9);
             this.guna2Panel2.Controls.Add(this.guna2Panel6);
             this.guna2Panel2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.guna2Panel2.Location = new System.Drawing.Point(1051, 0);
+            this.guna2Panel2.Location = new System.Drawing.Point(1447, 0);
             this.guna2Panel2.Margin = new System.Windows.Forms.Padding(2, 0, 0, 0);
             this.guna2Panel2.Name = "guna2Panel2";
             this.guna2Panel2.ShadowDecoration.Parent = this.guna2Panel2;
-            this.guna2Panel2.Size = new System.Drawing.Size(523, 744);
+            this.guna2Panel2.Size = new System.Drawing.Size(523, 936);
             this.guna2Panel2.TabIndex = 2;
             // 
             // guna2Panel7
@@ -822,7 +799,7 @@
             this.guna2Panel7.Name = "guna2Panel7";
             this.guna2Panel7.Padding = new System.Windows.Forms.Padding(20, 12, 20, 12);
             this.guna2Panel7.ShadowDecoration.Parent = this.guna2Panel7;
-            this.guna2Panel7.Size = new System.Drawing.Size(523, 246);
+            this.guna2Panel7.Size = new System.Drawing.Size(523, 438);
             this.guna2Panel7.TabIndex = 3;
             // 
             // tableLayoutPanel4
@@ -844,7 +821,7 @@
             this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
             this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
             this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
-            this.tableLayoutPanel4.Size = new System.Drawing.Size(483, 187);
+            this.tableLayoutPanel4.Size = new System.Drawing.Size(483, 379);
             this.tableLayoutPanel4.TabIndex = 9;
             // 
             // guna2Panel17
@@ -855,12 +832,12 @@
             this.guna2Panel17.Controls.Add(this.lblProductName);
             this.guna2Panel17.Dock = System.Windows.Forms.DockStyle.Fill;
             this.guna2Panel17.FillColor = System.Drawing.Color.White;
-            this.guna2Panel17.Location = new System.Drawing.Point(127, 64);
+            this.guna2Panel17.Location = new System.Drawing.Point(127, 128);
             this.guna2Panel17.Margin = new System.Windows.Forms.Padding(2);
             this.guna2Panel17.Name = "guna2Panel17";
             this.guna2Panel17.Padding = new System.Windows.Forms.Padding(2);
             this.guna2Panel17.ShadowDecoration.Parent = this.guna2Panel17;
-            this.guna2Panel17.Size = new System.Drawing.Size(354, 58);
+            this.guna2Panel17.Size = new System.Drawing.Size(354, 122);
             this.guna2Panel17.TabIndex = 39;
             // 
             // lblProductName
@@ -871,7 +848,7 @@
             this.lblProductName.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblProductName.Name = "lblProductName";
             this.lblProductName.Padding = new System.Windows.Forms.Padding(2, 0, 0, 0);
-            this.lblProductName.Size = new System.Drawing.Size(350, 54);
+            this.lblProductName.Size = new System.Drawing.Size(350, 118);
             this.lblProductName.TabIndex = 0;
             this.lblProductName.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
@@ -881,10 +858,10 @@
             this.label18.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label18.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label18.ForeColor = System.Drawing.Color.Black;
-            this.label18.Location = new System.Drawing.Point(2, 62);
+            this.label18.Location = new System.Drawing.Point(2, 126);
             this.label18.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label18.Name = "label18";
-            this.label18.Size = new System.Drawing.Size(121, 62);
+            this.label18.Size = new System.Drawing.Size(121, 126);
             this.label18.TabIndex = 31;
             this.label18.Text = "Prod Name:";
             this.label18.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -898,7 +875,7 @@
             this.label16.Location = new System.Drawing.Point(2, 0);
             this.label16.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(121, 62);
+            this.label16.Size = new System.Drawing.Size(121, 126);
             this.label16.TabIndex = 11;
             this.label16.Text = "Prod Code:";
             this.label16.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -946,7 +923,7 @@
             this.guna2Panel8.CustomBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(210)))), ((int)(((byte)(210)))));
             this.guna2Panel8.CustomBorderThickness = new System.Windows.Forms.Padding(0, 0, 0, 1);
             this.guna2Panel8.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.guna2Panel8.Location = new System.Drawing.Point(0, 358);
+            this.guna2Panel8.Location = new System.Drawing.Point(0, 550);
             this.guna2Panel8.Margin = new System.Windows.Forms.Padding(0);
             this.guna2Panel8.Name = "guna2Panel8";
             this.guna2Panel8.Padding = new System.Windows.Forms.Padding(20, 12, 20, 12);
@@ -1230,7 +1207,7 @@
             this.guna2Panel9.CustomBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(210)))), ((int)(((byte)(210)))));
             this.guna2Panel9.CustomBorderThickness = new System.Windows.Forms.Padding(0, 0, 0, 1);
             this.guna2Panel9.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.guna2Panel9.Location = new System.Drawing.Point(0, 596);
+            this.guna2Panel9.Location = new System.Drawing.Point(0, 788);
             this.guna2Panel9.Margin = new System.Windows.Forms.Padding(0);
             this.guna2Panel9.Name = "guna2Panel9";
             this.guna2Panel9.Padding = new System.Windows.Forms.Padding(20, 8, 20, 8);
@@ -1582,20 +1559,20 @@
             this.guna2Panel1.Location = new System.Drawing.Point(0, 0);
             this.guna2Panel1.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
             this.guna2Panel1.Name = "guna2Panel1";
-            this.guna2Panel1.Padding = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.guna2Panel1.Padding = new System.Windows.Forms.Padding(5);
             this.guna2Panel1.ShadowDecoration.Parent = this.guna2Panel1;
-            this.guna2Panel1.Size = new System.Drawing.Size(1047, 744);
+            this.guna2Panel1.Size = new System.Drawing.Size(1443, 936);
             this.guna2Panel1.TabIndex = 1;
             // 
             // guna2Panel14
             // 
             this.guna2Panel14.Controls.Add(this.tableLayoutPanel7);
             this.guna2Panel14.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.guna2Panel14.Location = new System.Drawing.Point(5, 597);
+            this.guna2Panel14.Location = new System.Drawing.Point(5, 789);
             this.guna2Panel14.Margin = new System.Windows.Forms.Padding(2);
             this.guna2Panel14.Name = "guna2Panel14";
             this.guna2Panel14.ShadowDecoration.Parent = this.guna2Panel14;
-            this.guna2Panel14.Size = new System.Drawing.Size(1037, 142);
+            this.guna2Panel14.Size = new System.Drawing.Size(1433, 142);
             this.guna2Panel14.TabIndex = 79;
             // 
             // tableLayoutPanel7
@@ -1619,21 +1596,8 @@
             this.tableLayoutPanel7.RowCount = 2;
             this.tableLayoutPanel7.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
             this.tableLayoutPanel7.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel7.Size = new System.Drawing.Size(1037, 142);
+            this.tableLayoutPanel7.Size = new System.Drawing.Size(1433, 142);
             this.tableLayoutPanel7.TabIndex = 0;
-            // 
-            // picStsResult
-            // 
-            this.picStsResult.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.picStsResult.Location = new System.Drawing.Point(58, 46);
-            this.picStsResult.Margin = new System.Windows.Forms.Padding(58, 8, 55, 8);
-            this.picStsResult.Name = "picStsResult";
-            this.picStsResult.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
-            this.picStsResult.ShadowDecoration.Parent = this.picStsResult;
-            this.picStsResult.Size = new System.Drawing.Size(94, 88);
-            this.picStsResult.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.picStsResult.TabIndex = 3;
-            this.picStsResult.TabStop = false;
             // 
             // label1
             // 
@@ -1643,7 +1607,7 @@
             this.label1.Location = new System.Drawing.Point(2, 0);
             this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(203, 38);
+            this.label1.Size = new System.Drawing.Size(282, 38);
             this.label1.TabIndex = 2;
             this.label1.Text = "STATUS RESULT";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1653,10 +1617,10 @@
             this.label7.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label7.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(68)))), ((int)(((byte)(148)))));
-            this.label7.Location = new System.Drawing.Point(312, 0);
+            this.label7.Location = new System.Drawing.Point(431, 0);
             this.label7.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(358, 38);
+            this.label7.Size = new System.Drawing.Size(497, 38);
             this.label7.TabIndex = 4;
             this.label7.Text = "RESULT DATA";
             this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1666,10 +1630,10 @@
             this.label9.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label9.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(68)))), ((int)(((byte)(148)))));
-            this.label9.Location = new System.Drawing.Point(674, 0);
+            this.label9.Location = new System.Drawing.Point(932, 0);
             this.label9.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(361, 38);
+            this.label9.Size = new System.Drawing.Size(499, 38);
             this.label9.TabIndex = 5;
             this.label9.Text = "REFERENCE DATA";
             this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1682,12 +1646,12 @@
             this.pnStsResult.Controls.Add(this.lblResultData);
             this.pnStsResult.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnStsResult.FillColor = System.Drawing.Color.White;
-            this.pnStsResult.Location = new System.Drawing.Point(335, 50);
+            this.pnStsResult.Location = new System.Drawing.Point(454, 50);
             this.pnStsResult.Margin = new System.Windows.Forms.Padding(25, 12, 25, 8);
             this.pnStsResult.Name = "pnStsResult";
             this.pnStsResult.Padding = new System.Windows.Forms.Padding(2);
             this.pnStsResult.ShadowDecoration.Parent = this.pnStsResult;
-            this.pnStsResult.Size = new System.Drawing.Size(312, 84);
+            this.pnStsResult.Size = new System.Drawing.Size(451, 84);
             this.pnStsResult.TabIndex = 38;
             // 
             // lblResultData
@@ -1698,7 +1662,7 @@
             this.lblResultData.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblResultData.Name = "lblResultData";
             this.lblResultData.Padding = new System.Windows.Forms.Padding(25, 0, 0, 0);
-            this.lblResultData.Size = new System.Drawing.Size(308, 80);
+            this.lblResultData.Size = new System.Drawing.Size(447, 80);
             this.lblResultData.TabIndex = 0;
             this.lblResultData.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
@@ -1710,12 +1674,12 @@
             this.guna2Panel16.Controls.Add(this.txtRefData);
             this.guna2Panel16.Dock = System.Windows.Forms.DockStyle.Fill;
             this.guna2Panel16.FillColor = System.Drawing.Color.White;
-            this.guna2Panel16.Location = new System.Drawing.Point(697, 50);
+            this.guna2Panel16.Location = new System.Drawing.Point(955, 50);
             this.guna2Panel16.Margin = new System.Windows.Forms.Padding(25, 12, 25, 8);
             this.guna2Panel16.Name = "guna2Panel16";
             this.guna2Panel16.Padding = new System.Windows.Forms.Padding(2);
             this.guna2Panel16.ShadowDecoration.Parent = this.guna2Panel16;
-            this.guna2Panel16.Size = new System.Drawing.Size(315, 84);
+            this.guna2Panel16.Size = new System.Drawing.Size(453, 84);
             this.guna2Panel16.TabIndex = 39;
             // 
             // txtRefData
@@ -1727,7 +1691,7 @@
             this.txtRefData.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.txtRefData.Name = "txtRefData";
             this.txtRefData.Padding = new System.Windows.Forms.Padding(25, 0, 0, 0);
-            this.txtRefData.Size = new System.Drawing.Size(311, 80);
+            this.txtRefData.Size = new System.Drawing.Size(449, 80);
             this.txtRefData.TabIndex = 0;
             this.txtRefData.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
@@ -1735,10 +1699,10 @@
             // 
             this.lblStsResult.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblStsResult.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblStsResult.Location = new System.Drawing.Point(209, 40);
+            this.lblStsResult.Location = new System.Drawing.Point(288, 40);
             this.lblStsResult.Margin = new System.Windows.Forms.Padding(2);
             this.lblStsResult.Name = "lblStsResult";
-            this.lblStsResult.Size = new System.Drawing.Size(99, 100);
+            this.lblStsResult.Size = new System.Drawing.Size(139, 100);
             this.lblStsResult.TabIndex = 40;
             this.lblStsResult.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
@@ -1746,9 +1710,9 @@
             // 
             this.tabPage6.Controls.Add(this.pnViewer);
             this.tabPage6.Location = new System.Drawing.Point(4, 19);
-            this.tabPage6.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.tabPage6.Margin = new System.Windows.Forms.Padding(4);
             this.tabPage6.Name = "tabPage6";
-            this.tabPage6.Size = new System.Drawing.Size(1574, 744);
+            this.tabPage6.Size = new System.Drawing.Size(2463, 1170);
             this.tabPage6.TabIndex = 5;
             this.tabPage6.UseVisualStyleBackColor = true;
             // 
@@ -1759,11 +1723,11 @@
             this.pnViewer.BorderThickness = 2;
             this.pnViewer.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnViewer.Location = new System.Drawing.Point(0, 0);
-            this.pnViewer.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnViewer.Margin = new System.Windows.Forms.Padding(4);
             this.pnViewer.Name = "pnViewer";
-            this.pnViewer.Padding = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.pnViewer.Padding = new System.Windows.Forms.Padding(6);
             this.pnViewer.ShadowDecoration.Parent = this.pnViewer;
-            this.pnViewer.Size = new System.Drawing.Size(1574, 744);
+            this.pnViewer.Size = new System.Drawing.Size(3079, 1463);
             this.pnViewer.TabIndex = 1;
             // 
             // tabPage3
@@ -1772,7 +1736,7 @@
             this.tabPage3.Location = new System.Drawing.Point(4, 19);
             this.tabPage3.Margin = new System.Windows.Forms.Padding(2);
             this.tabPage3.Name = "tabPage3";
-            this.tabPage3.Size = new System.Drawing.Size(1574, 744);
+            this.tabPage3.Size = new System.Drawing.Size(2463, 1170);
             this.tabPage3.TabIndex = 2;
             this.tabPage3.UseVisualStyleBackColor = true;
             // 
@@ -1786,11 +1750,11 @@
             this.guna2Panel3.Controls.Add(this.guna2ShadowPanel3);
             this.guna2Panel3.Dock = System.Windows.Forms.DockStyle.Fill;
             this.guna2Panel3.Location = new System.Drawing.Point(0, 0);
-            this.guna2Panel3.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.guna2Panel3.Margin = new System.Windows.Forms.Padding(5);
             this.guna2Panel3.Name = "guna2Panel3";
-            this.guna2Panel3.Padding = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.guna2Panel3.Padding = new System.Windows.Forms.Padding(5);
             this.guna2Panel3.ShadowDecoration.Parent = this.guna2Panel3;
-            this.guna2Panel3.Size = new System.Drawing.Size(1574, 744);
+            this.guna2Panel3.Size = new System.Drawing.Size(3079, 1463);
             this.guna2Panel3.TabIndex = 3;
             // 
             // dgvUser
@@ -1844,7 +1808,7 @@
             this.dgvUser.RowTemplate.DividerHeight = 3;
             this.dgvUser.RowTemplate.Height = 40;
             this.dgvUser.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect;
-            this.dgvUser.Size = new System.Drawing.Size(1564, 652);
+            this.dgvUser.Size = new System.Drawing.Size(3069, 1371);
             this.dgvUser.TabIndex = 4;
             this.dgvUser.Theme = Guna.UI2.WinForms.Enums.DataGridViewPresetThemes.Default;
             this.dgvUser.ThemeStyle.AlternatingRowsStyle.BackColor = System.Drawing.Color.White;
@@ -1869,31 +1833,6 @@
             this.dgvUser.ThemeStyle.RowsStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(229)))), ((int)(((byte)(255)))));
             this.dgvUser.ThemeStyle.RowsStyle.SelectionForeColor = System.Drawing.Color.Black;
             this.dgvUser.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvUser_CellContentClick);
-            // 
-            // dataGridViewImageColumn1
-            // 
-            this.dataGridViewImageColumn1.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            this.dataGridViewImageColumn1.FillWeight = 0.1911627F;
-            this.dataGridViewImageColumn1.HeaderText = "Edit";
-            this.dataGridViewImageColumn1.Image = ((System.Drawing.Image)(resources.GetObject("dataGridViewImageColumn1.Image")));
-            this.dataGridViewImageColumn1.ImageLayout = System.Windows.Forms.DataGridViewImageCellLayout.Zoom;
-            this.dataGridViewImageColumn1.MinimumWidth = 6;
-            this.dataGridViewImageColumn1.Name = "dataGridViewImageColumn1";
-            this.dataGridViewImageColumn1.ReadOnly = true;
-            this.dataGridViewImageColumn1.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.dataGridViewImageColumn1.Width = 80;
-            // 
-            // dataGridViewImageColumn2
-            // 
-            this.dataGridViewImageColumn2.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            this.dataGridViewImageColumn2.FillWeight = 0.2952014F;
-            this.dataGridViewImageColumn2.HeaderText = "Delete";
-            this.dataGridViewImageColumn2.Image = ((System.Drawing.Image)(resources.GetObject("dataGridViewImageColumn2.Image")));
-            this.dataGridViewImageColumn2.ImageLayout = System.Windows.Forms.DataGridViewImageCellLayout.Zoom;
-            this.dataGridViewImageColumn2.MinimumWidth = 6;
-            this.dataGridViewImageColumn2.Name = "dataGridViewImageColumn2";
-            this.dataGridViewImageColumn2.ReadOnly = true;
-            this.dataGridViewImageColumn2.Width = 80;
             // 
             // dataGridViewTextBoxColumn1
             // 
@@ -1970,52 +1909,8 @@
             this.guna2ShadowPanel3.Radius = 7;
             this.guna2ShadowPanel3.ShadowColor = System.Drawing.Color.Black;
             this.guna2ShadowPanel3.ShadowShift = 0;
-            this.guna2ShadowPanel3.Size = new System.Drawing.Size(1564, 82);
+            this.guna2ShadowPanel3.Size = new System.Drawing.Size(3069, 82);
             this.guna2ShadowPanel3.TabIndex = 3;
-            // 
-            // btnRefreshUser
-            // 
-            this.btnRefreshUser.BorderRadius = 10;
-            this.btnRefreshUser.CheckedState.Parent = this.btnRefreshUser;
-            this.btnRefreshUser.CustomImages.Parent = this.btnRefreshUser;
-            this.btnRefreshUser.FillColor = System.Drawing.Color.Transparent;
-            this.btnRefreshUser.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnRefreshUser.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(68)))), ((int)(((byte)(148)))));
-            this.btnRefreshUser.HoverState.Parent = this.btnRefreshUser;
-            this.btnRefreshUser.Image = ((System.Drawing.Image)(resources.GetObject("btnRefreshUser.Image")));
-            this.btnRefreshUser.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnRefreshUser.ImageSize = new System.Drawing.Size(40, 40);
-            this.btnRefreshUser.Location = new System.Drawing.Point(2, 12);
-            this.btnRefreshUser.Margin = new System.Windows.Forms.Padding(2);
-            this.btnRefreshUser.Name = "btnRefreshUser";
-            this.btnRefreshUser.ShadowDecoration.Parent = this.btnRefreshUser;
-            this.btnRefreshUser.Size = new System.Drawing.Size(172, 58);
-            this.btnRefreshUser.TabIndex = 1;
-            this.btnRefreshUser.Text = "Refresh";
-            this.btnRefreshUser.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            this.btnRefreshUser.Click += new System.EventHandler(this.btnRefreshUser_Click);
-            // 
-            // btnAddUser
-            // 
-            this.btnAddUser.BorderRadius = 10;
-            this.btnAddUser.CheckedState.Parent = this.btnAddUser;
-            this.btnAddUser.CustomImages.Parent = this.btnAddUser;
-            this.btnAddUser.FillColor = System.Drawing.Color.Transparent;
-            this.btnAddUser.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnAddUser.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(68)))), ((int)(((byte)(148)))));
-            this.btnAddUser.HoverState.Parent = this.btnAddUser;
-            this.btnAddUser.Image = ((System.Drawing.Image)(resources.GetObject("btnAddUser.Image")));
-            this.btnAddUser.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnAddUser.ImageSize = new System.Drawing.Size(45, 45);
-            this.btnAddUser.Location = new System.Drawing.Point(1345, 12);
-            this.btnAddUser.Margin = new System.Windows.Forms.Padding(2);
-            this.btnAddUser.Name = "btnAddUser";
-            this.btnAddUser.ShadowDecoration.Parent = this.btnAddUser;
-            this.btnAddUser.Size = new System.Drawing.Size(190, 58);
-            this.btnAddUser.TabIndex = 0;
-            this.btnAddUser.Text = "Add User";
-            this.btnAddUser.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            this.btnAddUser.Click += new System.EventHandler(this.btnAddUser_Click);
             // 
             // tabPage4
             // 
@@ -2023,7 +1918,7 @@
             this.tabPage4.Location = new System.Drawing.Point(4, 19);
             this.tabPage4.Margin = new System.Windows.Forms.Padding(0);
             this.tabPage4.Name = "tabPage4";
-            this.tabPage4.Size = new System.Drawing.Size(1574, 744);
+            this.tabPage4.Size = new System.Drawing.Size(2463, 1170);
             this.tabPage4.TabIndex = 3;
             this.tabPage4.UseVisualStyleBackColor = true;
             // 
@@ -2042,7 +1937,7 @@
             this.tableLayoutPanel8.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 125F));
             this.tableLayoutPanel8.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel8.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 25F));
-            this.tableLayoutPanel8.Size = new System.Drawing.Size(1574, 744);
+            this.tableLayoutPanel8.Size = new System.Drawing.Size(3079, 1463);
             this.tableLayoutPanel8.TabIndex = 0;
             // 
             // guna2Panel4
@@ -2067,7 +1962,7 @@
             this.guna2Panel4.Margin = new System.Windows.Forms.Padding(2);
             this.guna2Panel4.Name = "guna2Panel4";
             this.guna2Panel4.ShadowDecoration.Parent = this.guna2Panel4;
-            this.guna2Panel4.Size = new System.Drawing.Size(1570, 121);
+            this.guna2Panel4.Size = new System.Drawing.Size(3075, 121);
             this.guna2Panel4.TabIndex = 2;
             // 
             // txtMDJobname
@@ -2252,7 +2147,7 @@
             this.label25.Location = new System.Drawing.Point(578, 72);
             this.label25.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label25.Name = "label25";
-            this.label25.Size = new System.Drawing.Size(104, 28);
+            this.label25.Size = new System.Drawing.Size(130, 35);
             this.label25.TabIndex = 3;
             this.label25.Text = "Job Name:";
             // 
@@ -2263,7 +2158,7 @@
             this.label26.Location = new System.Drawing.Point(8, 72);
             this.label26.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label26.Name = "label26";
-            this.label26.Size = new System.Drawing.Size(66, 28);
+            this.label26.Size = new System.Drawing.Size(83, 35);
             this.label26.TabIndex = 2;
             this.label26.Text = "JobID:";
             // 
@@ -2274,7 +2169,7 @@
             this.label23.Location = new System.Drawing.Point(578, 20);
             this.label23.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label23.Name = "label23";
-            this.label23.Size = new System.Drawing.Size(142, 28);
+            this.label23.Size = new System.Drawing.Size(178, 35);
             this.label23.TabIndex = 1;
             this.label23.Text = "Product Name:";
             // 
@@ -2285,7 +2180,7 @@
             this.label21.Location = new System.Drawing.Point(8, 20);
             this.label21.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label21.Name = "label21";
-            this.label21.Size = new System.Drawing.Size(136, 28);
+            this.label21.Size = new System.Drawing.Size(170, 35);
             this.label21.TabIndex = 0;
             this.label21.Text = "Product Code:";
             // 
@@ -2303,7 +2198,7 @@
             this.guna2Panel15.Name = "guna2Panel15";
             this.guna2Panel15.Padding = new System.Windows.Forms.Padding(2);
             this.guna2Panel15.ShadowDecoration.Parent = this.guna2Panel15;
-            this.guna2Panel15.Size = new System.Drawing.Size(1570, 615);
+            this.guna2Panel15.Size = new System.Drawing.Size(3075, 1334);
             this.guna2Panel15.TabIndex = 1;
             // 
             // dgvMasterData
@@ -2339,7 +2234,7 @@
             this.version});
             dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle6.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle6.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             dataGridViewCellStyle6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(69)))), ((int)(((byte)(94)))));
             dataGridViewCellStyle6.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(229)))), ((int)(((byte)(255)))));
             dataGridViewCellStyle6.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(69)))), ((int)(((byte)(94)))));
@@ -2365,7 +2260,7 @@
             this.dgvMasterData.RowTemplate.DividerHeight = 3;
             this.dgvMasterData.RowTemplate.Height = 40;
             this.dgvMasterData.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvMasterData.Size = new System.Drawing.Size(1566, 611);
+            this.dgvMasterData.Size = new System.Drawing.Size(3071, 1330);
             this.dgvMasterData.TabIndex = 2;
             this.dgvMasterData.Theme = Guna.UI2.WinForms.Enums.DataGridViewPresetThemes.Default;
             this.dgvMasterData.ThemeStyle.AlternatingRowsStyle.BackColor = System.Drawing.Color.White;
@@ -2384,7 +2279,7 @@
             this.dgvMasterData.ThemeStyle.ReadOnly = true;
             this.dgvMasterData.ThemeStyle.RowsStyle.BackColor = System.Drawing.Color.White;
             this.dgvMasterData.ThemeStyle.RowsStyle.BorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
-            this.dgvMasterData.ThemeStyle.RowsStyle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvMasterData.ThemeStyle.RowsStyle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvMasterData.ThemeStyle.RowsStyle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(69)))), ((int)(((byte)(94)))));
             this.dgvMasterData.ThemeStyle.RowsStyle.Height = 40;
             this.dgvMasterData.ThemeStyle.RowsStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(229)))), ((int)(((byte)(255)))));
@@ -2443,8 +2338,8 @@
             this.tabPage5.Location = new System.Drawing.Point(4, 19);
             this.tabPage5.Margin = new System.Windows.Forms.Padding(2);
             this.tabPage5.Name = "tabPage5";
-            this.tabPage5.Padding = new System.Windows.Forms.Padding(5, 5, 5, 5);
-            this.tabPage5.Size = new System.Drawing.Size(1572, 742);
+            this.tabPage5.Padding = new System.Windows.Forms.Padding(5);
+            this.tabPage5.Size = new System.Drawing.Size(2463, 1170);
             this.tabPage5.TabIndex = 4;
             this.tabPage5.UseVisualStyleBackColor = true;
             // 
@@ -2466,7 +2361,7 @@
             this.listViewLog.Location = new System.Drawing.Point(5, 5);
             this.listViewLog.Margin = new System.Windows.Forms.Padding(2);
             this.listViewLog.Name = "listViewLog";
-            this.listViewLog.Size = new System.Drawing.Size(1562, 732);
+            this.listViewLog.Size = new System.Drawing.Size(3066, 1450);
             this.listViewLog.TabIndex = 12;
             this.listViewLog.UseCompatibleStateImageBehavior = false;
             this.listViewLog.View = System.Windows.Forms.View.Details;
@@ -2485,6 +2380,111 @@
             // 
             this.columnHeader3.Text = "Message";
             this.columnHeader3.Width = 800;
+            // 
+            // dataGridViewImageColumn1
+            // 
+            this.dataGridViewImageColumn1.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            this.dataGridViewImageColumn1.FillWeight = 0.1911627F;
+            this.dataGridViewImageColumn1.HeaderText = "Edit";
+            this.dataGridViewImageColumn1.Image = ((System.Drawing.Image)(resources.GetObject("dataGridViewImageColumn1.Image")));
+            this.dataGridViewImageColumn1.ImageLayout = System.Windows.Forms.DataGridViewImageCellLayout.Zoom;
+            this.dataGridViewImageColumn1.MinimumWidth = 6;
+            this.dataGridViewImageColumn1.Name = "dataGridViewImageColumn1";
+            this.dataGridViewImageColumn1.ReadOnly = true;
+            this.dataGridViewImageColumn1.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridViewImageColumn1.Width = 80;
+            // 
+            // dataGridViewImageColumn2
+            // 
+            this.dataGridViewImageColumn2.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            this.dataGridViewImageColumn2.FillWeight = 0.2952014F;
+            this.dataGridViewImageColumn2.HeaderText = "Delete";
+            this.dataGridViewImageColumn2.Image = ((System.Drawing.Image)(resources.GetObject("dataGridViewImageColumn2.Image")));
+            this.dataGridViewImageColumn2.ImageLayout = System.Windows.Forms.DataGridViewImageCellLayout.Zoom;
+            this.dataGridViewImageColumn2.MinimumWidth = 6;
+            this.dataGridViewImageColumn2.Name = "dataGridViewImageColumn2";
+            this.dataGridViewImageColumn2.ReadOnly = true;
+            this.dataGridViewImageColumn2.Width = 80;
+            // 
+            // pictureBox2
+            // 
+            this.pictureBox2.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox2.Image")));
+            this.pictureBox2.Location = new System.Drawing.Point(1232, 578);
+            this.pictureBox2.Margin = new System.Windows.Forms.Padding(2);
+            this.pictureBox2.Name = "pictureBox2";
+            this.pictureBox2.Size = new System.Drawing.Size(332, 125);
+            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox2.TabIndex = 5;
+            this.pictureBox2.TabStop = false;
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
+            this.pictureBox1.Location = new System.Drawing.Point(418, 212);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(2);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(722, 248);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 2;
+            this.pictureBox1.TabStop = false;
+            // 
+            // picStsResult
+            // 
+            this.picStsResult.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.picStsResult.Location = new System.Drawing.Point(58, 46);
+            this.picStsResult.Margin = new System.Windows.Forms.Padding(58, 8, 55, 8);
+            this.picStsResult.Name = "picStsResult";
+            this.picStsResult.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
+            this.picStsResult.ShadowDecoration.Parent = this.picStsResult;
+            this.picStsResult.Size = new System.Drawing.Size(173, 88);
+            this.picStsResult.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picStsResult.TabIndex = 3;
+            this.picStsResult.TabStop = false;
+            // 
+            // btnRefreshUser
+            // 
+            this.btnRefreshUser.BorderRadius = 10;
+            this.btnRefreshUser.CheckedState.Parent = this.btnRefreshUser;
+            this.btnRefreshUser.CustomImages.Parent = this.btnRefreshUser;
+            this.btnRefreshUser.FillColor = System.Drawing.Color.Transparent;
+            this.btnRefreshUser.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnRefreshUser.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(68)))), ((int)(((byte)(148)))));
+            this.btnRefreshUser.HoverState.Parent = this.btnRefreshUser;
+            this.btnRefreshUser.Image = ((System.Drawing.Image)(resources.GetObject("btnRefreshUser.Image")));
+            this.btnRefreshUser.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.btnRefreshUser.ImageSize = new System.Drawing.Size(40, 40);
+            this.btnRefreshUser.Location = new System.Drawing.Point(2, 12);
+            this.btnRefreshUser.Margin = new System.Windows.Forms.Padding(2);
+            this.btnRefreshUser.Name = "btnRefreshUser";
+            this.btnRefreshUser.ShadowDecoration.Parent = this.btnRefreshUser;
+            this.btnRefreshUser.Size = new System.Drawing.Size(172, 58);
+            this.btnRefreshUser.TabIndex = 1;
+            this.btnRefreshUser.Text = "Refresh";
+            this.btnRefreshUser.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            this.btnRefreshUser.Click += new System.EventHandler(this.btnRefreshUser_Click);
+            // 
+            // btnAddUser
+            // 
+            this.btnAddUser.BorderRadius = 10;
+            this.btnAddUser.CheckedState.Parent = this.btnAddUser;
+            this.btnAddUser.CustomImages.Parent = this.btnAddUser;
+            this.btnAddUser.FillColor = System.Drawing.Color.Transparent;
+            this.btnAddUser.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAddUser.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(68)))), ((int)(((byte)(148)))));
+            this.btnAddUser.HoverState.Parent = this.btnAddUser;
+            this.btnAddUser.Image = ((System.Drawing.Image)(resources.GetObject("btnAddUser.Image")));
+            this.btnAddUser.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.btnAddUser.ImageSize = new System.Drawing.Size(45, 45);
+            this.btnAddUser.Location = new System.Drawing.Point(1345, 12);
+            this.btnAddUser.Margin = new System.Windows.Forms.Padding(2);
+            this.btnAddUser.Name = "btnAddUser";
+            this.btnAddUser.ShadowDecoration.Parent = this.btnAddUser;
+            this.btnAddUser.Size = new System.Drawing.Size(190, 58);
+            this.btnAddUser.TabIndex = 0;
+            this.btnAddUser.Text = "Add User";
+            this.btnAddUser.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            this.btnAddUser.Click += new System.EventHandler(this.btnAddUser_Click);
             // 
             // frmMain
             // 
@@ -2518,8 +2518,6 @@
             this.tabControl1.ResumeLayout(false);
             this.tabPage1.ResumeLayout(false);
             this.tabPage1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.tabPage2.ResumeLayout(false);
             this.tableLayoutPanel2.ResumeLayout(false);
             this.guna2Panel2.ResumeLayout(false);
@@ -2542,7 +2540,6 @@
             this.guna2Panel1.ResumeLayout(false);
             this.guna2Panel14.ResumeLayout(false);
             this.tableLayoutPanel7.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.picStsResult)).EndInit();
             this.pnStsResult.ResumeLayout(false);
             this.guna2Panel16.ResumeLayout(false);
             this.tabPage6.ResumeLayout(false);
@@ -2557,6 +2554,9 @@
             this.guna2Panel15.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvMasterData)).EndInit();
             this.tabPage5.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picStsResult)).EndInit();
             this.ResumeLayout(false);
 
         }

@@ -97,6 +97,12 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="CleanHelpers.cs" />
+    <Compile Include="frmLogin - Copy.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmLogin - Copy.Designer.cs">
+      <DependentUpon>frmLogin - Copy.cs</DependentUpon>
+    </Compile>
     <Compile Include="Function.cs" />
     <Compile Include="DataWatcher.cs" />
     <Compile Include="frmLogin.cs">
@@ -145,6 +151,9 @@
     <Compile Include="VirtualKeyboardForm.Designer.cs">
       <DependentUpon>VirtualKeyboardForm.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="frmLogin - Copy.resx">
+      <DependentUpon>frmLogin - Copy.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmLogin.resx">
       <DependentUpon>frmLogin.cs</DependentUpon>
     </EmbeddedResource>
