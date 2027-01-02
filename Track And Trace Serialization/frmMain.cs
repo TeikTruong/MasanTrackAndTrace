@@ -41,6 +41,7 @@ namespace TrackAndTrace
         private Stopwatch Stopwatch = new Stopwatch();
         private readonly ConcurrentQueue<(DateTime Timestamp, string RefStr, string ReadStr, string inspectname)> resultQueue = new ConcurrentQueue<(DateTime, string, string,  string)>();
         private RunningInfor infor = new RunningInfor();
+
         public frmMain()
         {
             ConfigLoader.CreateDefault();
@@ -109,6 +110,7 @@ namespace TrackAndTrace
                 Dock = DockStyle.Fill,
             };
             pnPicImage.Controls.Add(frm);
+            frm.BringToFront();
             frm.Show();
         }
        
@@ -121,13 +123,12 @@ namespace TrackAndTrace
                     break;
                 this.BeginInvoke(new Action(() =>
                 {
-                    
-                    SetConnectUI(icPLC, lblStsPLC, s7_IsConnect, "PLC is connected", "PLC is disconnected");
-                    //icOnline.IconLeft = CogInput.Online ? circlegreen : circleorange;
-                    //icOnline.Text = CogInput.Online ? "Vision is Online" : "Vision is Offline";
+                    stsPLC.DeviceStatus = s7_IsConnect ? DeviceStatus.Connected : DeviceStatus.Disconnected;
+                    stsCam.DeviceStatus = s7_Status.DMRConnected ? DeviceStatus.Connected : DeviceStatus.Disconnected;
+                    stsPrinter.DeviceStatus =  s7_Status.NorwixConnected ? DeviceStatus.Connected : DeviceStatus.Disconnected;
                     ChangeStatusButton(btnActiveCamera, s7_Status.ActiveCamera);
-                    //ChangeStatusButton(btnActiveReject, s7_Status.ActiveReject);
-                   
+                    ChangeStatusButton(btnActiveReject, s7_Status.ActiveReject);
+
 
                     lblTotal.Text = s7_Status.Total.ToString(); lblPass.Text = s7_Status.Pass.ToString(); lblFailures.Text = s7_Status.Fail.ToString();
                    // string refstr = ConvertUshortToString(s7_Status.RefString);
@@ -270,12 +271,7 @@ namespace TrackAndTrace
                 button.Text = status ? "ON" : "OFF";
             }
         }
-        private void SetConnectUI(Guna2CircleButton ic, Label Text, bool status, string onStatus, string offStatus)
-        {
-            ic.FillColor = status ? Color.FromArgb(106, 176, 35) : Color.FromArgb(215, 0, 0);
-            Text.Text = status ? onStatus : offStatus;
-            //Update_ControlPanel();
-        }
+   
 
         private async void btnActiveCamera_Click(object sender, EventArgs e)
         {
@@ -304,10 +300,7 @@ namespace TrackAndTrace
             {
                 return;
             }
-            //if (!(CusMessagaBox.Show("Are you sure you want to exit?", "Exit Confirmation") == DialogResult.OK))
-            //{
-            //    return;
-            //}
+
             AddLog("Shutdown", "Application is Shutdown");
             cts.Cancel();
             Application.Exit();
